@@ -1,0 +1,10 @@
+[Pass] 청크 읽힘
+[Fail] 청크 출처 필드 (누락=['D01#c001'])
+[Fail] chunk_id 고유성 (중복=['D01#c002'])
+[Pass] 문서 수 8 이상
+[Pass] 표 행 수 100 이상과 숫자 열 3개 이상
+[Pass] row_id 고유성
+[Fail] 숫자 열 변환 (실패=[('R0001', 'balance', 'N/A')])
+[Fail] manifest SHA-256 일치 (불일치=['documents.csv'])
+documents=8 chunks=84 table_rows=1374 numeric_columns=6
+exit=1

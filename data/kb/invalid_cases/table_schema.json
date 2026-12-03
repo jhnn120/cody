@@ -1,0 +1,58 @@
+{
+  "columns": [
+    {
+      "name": "row_id",
+      "type": "string",
+      "unit": null,
+      "description": "행 ID"
+    },
+    {
+      "name": "product",
+      "type": "string",
+      "unit": null,
+      "description": "대출 상품 이름"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "unit": null,
+      "description": "실거주지 시도(원본 표기)"
+    },
+    {
+      "name": "loan_year",
+      "type": "integer",
+      "unit": "년",
+      "description": "대출을 실행한 연도"
+    },
+    {
+      "name": "semester",
+      "type": "integer",
+      "unit": "학기",
+      "description": "대출을 실행한 학기"
+    },
+    {
+      "name": "interest_rate",
+      "type": "number",
+      "unit": "%",
+      "description": "대출 금리(연). 합계를 내지 않는다"
+    },
+    {
+      "name": "balance",
+      "type": "number",
+      "unit": "원",
+      "description": "2025년 12월 기준 대출 잔액. 대출 지원액이 아니다"
+    },
+    {
+      "name": "overdue_tuition",
+      "type": "number",
+      "unit": "원",
+      "description": "2025년 12월 기준 등록금 대출 연체잔액"
+    },
+    {
+      "name": "overdue_living",
+      "type": "number",
+      "unit": "원",
+      "description": "2025년 12월 기준 생활비 대출 연체잔액"
+    }
+  ]
+}

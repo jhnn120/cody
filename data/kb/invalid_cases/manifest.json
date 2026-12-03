@@ -1,0 +1,19 @@
+{
+  "rules_version": "kb-1",
+  "python": "3.12.3",
+  "libraries": {
+    "pyyaml": "6.0.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "requests": "2.34.2"
+  },
+  "documents": 8,
+  "chunks": 84,
+  "table_rows": 1374,
+  "files": {
+    "chunks.jsonl": "b4d9d8d9dccd755108de05820a81e06de176b4599802a8245fcebbc3b65de63d",
+    "documents.csv": "0000000000000000000000000000000000000000000000000000000000000000",
+    "policy_table.csv": "444bd787c98a3963e94bef8e874405544445c1cce333ffd96951e2e13cf1368c",
+    "table_schema.json": "06d03b7d7969fec0fa453ac4d83c9087889cbe97608e836512338007c70fd578"
+  }
+}

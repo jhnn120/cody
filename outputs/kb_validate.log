@@ -1,0 +1,10 @@
+[Pass] 청크 읽힘
+[Pass] 청크 출처 필드
+[Pass] chunk_id 고유성
+[Pass] 문서 수 8 이상
+[Pass] 표 행 수 100 이상과 숫자 열 3개 이상
+[Pass] row_id 고유성
+[Pass] 숫자 열 변환
+[Pass] manifest SHA-256 일치
+documents=8 chunks=84 table_rows=1374 numeric_columns=6
+exit=0
