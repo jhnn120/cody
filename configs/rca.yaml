@@ -1,0 +1,5 @@
+runs:                       # 개선 전 실행 폴더 (failures.csv, traces/)
+  dev: outputs/dev_before
+  eval: outputs/eval_before
+analysis: outputs/rca/failure_analysis.csv
+readme: README.md
