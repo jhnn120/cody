@@ -1,0 +1,9 @@
+[Pass] question_id 짝 일치
+[Pass] qtype 값
+[Pass] 분할별 유형별 수량
+[Pass] evidence_ids 존재
+[Pass] calc_spec 재계산
+[Pass] no_evidence 규칙
+[Pass] 분할 사이 질문 겹침 0
+[Pass] manifest SHA-256 일치
+exit=0
