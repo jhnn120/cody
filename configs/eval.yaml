@@ -1,0 +1,3 @@
+kb_dir: data/kb
+eval_dir: data/eval
+log_dir: outputs

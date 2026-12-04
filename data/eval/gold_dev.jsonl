@@ -1,0 +1,40 @@
+{"question_id": "dev_q001", "qtype": "document_fact", "expected": [4], "tol": 0, "evidence_ids": ["D01#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q002", "qtype": "document_fact", "expected": ["10월 24일"], "tol": 0, "evidence_ids": ["D02#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q003", "qtype": "document_fact", "expected": [2851], "tol": 0, "evidence_ids": ["D03#p001", "D04#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q004", "qtype": "document_fact", "expected": [3], "tol": 0, "evidence_ids": ["D02#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q005", "qtype": "document_fact", "expected": ["11월 18일"], "tol": 0, "evidence_ids": ["D04#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q006", "qtype": "document_fact", "expected": [6], "tol": 0, "evidence_ids": ["D05#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q007", "qtype": "document_fact", "expected": [2056], "tol": 0, "evidence_ids": ["D07#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q008", "qtype": "document_fact", "expected": [70], "tol": 0, "evidence_ids": ["D08#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q009", "qtype": "table_lookup", "expected": [17114072279], "tol": 0.001, "evidence_ids": ["R0380"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q010", "qtype": "table_lookup", "expected": [9500334809], "tol": 0.001, "evidence_ids": ["R0288"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q011", "qtype": "table_lookup", "expected": [31927521], "tol": 0.001, "evidence_ids": ["R0040"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q012", "qtype": "table_lookup", "expected": [12202752], "tol": 0.001, "evidence_ids": ["R0040"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q013", "qtype": "table_lookup", "expected": [1.7], "tol": 0, "evidence_ids": ["R0511"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q014", "qtype": "table_lookup", "expected": [9443696933], "tol": 0.001, "evidence_ids": ["R0348"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q015", "qtype": "table_lookup", "expected": [29864938], "tol": 0.001, "evidence_ids": ["R0190"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q016", "qtype": "table_lookup", "expected": [2406669680], "tol": 0.001, "evidence_ids": ["R0030"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dev_q017", "qtype": "table_calc", "expected": [98275981132], "tol": 0.001, "evidence_ids": ["R0596", "R0116"], "calc_spec": {"op": "sum", "row_ids": ["R0596", "R0116"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q018", "qtype": "table_calc", "expected": [18151184978.5], "tol": 0.001, "evidence_ids": ["R0227", "R0381"], "calc_spec": {"op": "mean", "row_ids": ["R0227", "R0381"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q019", "qtype": "table_calc", "expected": [26238762151], "tol": 0.001, "evidence_ids": ["R0564", "R0908"], "calc_spec": {"op": "diff", "row_ids": ["R0564", "R0908"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q020", "qtype": "table_calc", "expected": [0.955058], "tol": 0.01, "evidence_ids": ["R0815", "R0764"], "calc_spec": {"op": "ratio", "row_ids": ["R0815", "R0764"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q021", "qtype": "table_calc", "expected": [17.323688], "tol": 0.01, "evidence_ids": ["R0915", "R0496"], "calc_spec": {"op": "pct_change", "row_ids": ["R0915", "R0496"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q022", "qtype": "table_calc", "expected": [-24832249], "tol": 0.001, "evidence_ids": ["R0040", "R1010"], "calc_spec": {"op": "diff", "row_ids": ["R0040", "R1010"], "column": "overdue_tuition"}, "abstain_expected": false}
+{"question_id": "dev_q023", "qtype": "table_calc", "expected": [8485748359], "tol": 0.001, "evidence_ids": ["R0825", "R1313", "R0515"], "calc_spec": {"op": "sum", "row_ids": ["R0825", "R1313", "R0515"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q024", "qtype": "table_calc", "expected": [2464192], "tol": 0.001, "evidence_ids": ["R0342", "R0470"], "calc_spec": {"op": "sum", "row_ids": ["R0342", "R0470"], "column": "overdue_living"}, "abstain_expected": false}
+{"question_id": "dev_q025", "qtype": "doc_plus_calc", "expected": [23618974134], "tol": 0.001, "evidence_ids": ["D06#p001", "R0344", "R0912"], "calc_spec": {"op": "sum", "row_ids": ["R0344", "R0912"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q026", "qtype": "doc_plus_calc", "expected": [12756468954], "tol": 0.001, "evidence_ids": ["D04#p001", "R1278", "R0713"], "calc_spec": {"op": "sum", "row_ids": ["R1278", "R0713"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q027", "qtype": "doc_plus_calc", "expected": [9479359676], "tol": 0.001, "evidence_ids": ["D04#p001", "R0192", "R1300"], "calc_spec": {"op": "diff", "row_ids": ["R0192", "R1300"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q028", "qtype": "doc_plus_calc", "expected": [213654668], "tol": 0.001, "evidence_ids": ["D02#p001", "R1224", "R1043"], "calc_spec": {"op": "sum", "row_ids": ["R1224", "R1043"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q029", "qtype": "doc_plus_calc", "expected": [22133755800], "tol": 0.001, "evidence_ids": ["D01#p001", "R1272", "R0704"], "calc_spec": {"op": "sum", "row_ids": ["R1272", "R0704"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q030", "qtype": "doc_plus_calc", "expected": [6691494107], "tol": 0.001, "evidence_ids": ["D01#p001", "R0564", "R0933"], "calc_spec": {"op": "diff", "row_ids": ["R0564", "R0933"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q031", "qtype": "doc_plus_calc", "expected": [4.855373], "tol": 0.01, "evidence_ids": ["D02#p001", "R1265", "R0695"], "calc_spec": {"op": "pct_change", "row_ids": ["R1265", "R0695"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q032", "qtype": "doc_plus_calc", "expected": [2.61373], "tol": 0.01, "evidence_ids": ["D04#p001", "R0382", "R1287"], "calc_spec": {"op": "ratio", "row_ids": ["R0382", "R1287"], "column": "balance"}, "abstain_expected": false}
+{"question_id": "dev_q033", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q034", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q035", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q036", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q037", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q038", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q039", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "dev_q040", "qtype": "no_evidence", "expected": [], "tol": 0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
