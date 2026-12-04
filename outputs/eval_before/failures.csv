@@ -1,0 +1,7 @@
+question_id,qtype,flags,answer_text
+eval_q001,document_fact,wrong_answer,"제공된 정책 문서와 지표 표에는 2022년 기준 취업후상환학자금대출의 상환기준소득에 대한 구체적인 정보가 포함되어 있지 않습니다. 검색된 자료는 2025학년도 (2,851만 원) 와 2026학년도 (3,037만 원) 기준 정보만 포함하고 있습니다."
+eval_q005,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+eval_q007,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+eval_q008,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+eval_q011,table_calc,wrong_answer;calc_mismatch,전라북도 취업후상환학자금대출 대출잔액은 2020년 1학기 실행분에서 2021년 1학기 실행분으로 약 2.02% 증가했습니다.
+eval_q016,doc_plus_calc,wrong_answer;calc_mismatch,"2021년부터 금리 1.7%로 유지된 기간이 시작되었으며, 대전광역시 취업후상환학자금대출은 2021년 1학기 실행분 대비 2024년 1학기 실행분으로 약 40.03% 감소했습니다."

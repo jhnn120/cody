@@ -1,0 +1,218 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "지표 표에서 2022년 2학기에 실행한 취업후상환학자금대출 대출잔액은 경상남도가 경상북도보다 몇 원 많은가? 적으면 음수로 답하라."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_3zj5lp49",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2022,
+                  "product": "취업후상환학자금대출",
+                  "semester": 2
+                },
+                "columns": [
+                  "region",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0055\", \"region\": \"충청남도\", \"balance\": 10086764283}, {\"row_id\": \"R0073\", \"region\": \"충청북도\", \"balance\": 7215202001}, {\"row_id\": \"R0080\", \"region\": \"울산광역시\", \"balance\": 4576660528}, {\"row_id\": \"R0116\", \"region\": \"서울특별시\", \"balance\": 51682199619}, {\"row_id\": \"R0221\", \"region\": \"대구광역시\", \"balance\": 16976401694}, {\"row_id\": \"R0232\", \"region\": \"제주도\", \"balance\": 2398116412}, {\"row_id\": \"R0288\", \"region\": \"대전광역시\", \"balance\": 9500334809}, {\"row_id\": \"R0340\", \"region\": \"인천광역시\", \"balance\": 17142151640}, {\"row_id\": \"R0379\", \"region\": \"강원도\", \"balance\": 7860700820}, {\"row_id\": \"R0443\", \"region\": \"경상북도\", \"balance\": 12845029522}, {\"row_id\": \"R0696\", \"region\": \"전라북도\", \"balance\": 9871679320}, {\"row_id\": \"R0920\", \"region\": \"경상남도\", \"balance\": 16955961030}, {\"row_id\": \"R0961\", \"region\": \"부산광역시\", \"balance\": 22263750291}, {\"row_id\": \"R0974\", \"region\": \"전라남도\", \"balance\": 7180789764}, {\"row_id\": \"R0991\", \"region\": \"세종시\", \"balance\": 1477522611}, {\"row_id\": \"R1004\", \"region\": \"광주광역시\", \"balance\": 9281857932}, {\"row_id\": \"R1150\", \"region\": \"경기도\", \"balance\": 78269664206}], \"total\": 17}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_8wjh703k",
+            "function": {
+              "index": 0,
+              "name": "calculate",
+              "arguments": {
+                "op": "diff",
+                "values": [
+                  16955961030,
+                  12845029522
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "calculate",
+        "content": "{\"value\": 4110931508, \"op\": \"diff\", \"inputs\": [16955961030, 12845029522]}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_9ql815e9",
+        "function": {
+          "index": 0,
+          "name": "answer",
+          "arguments": {
+            "final_value": "4110931508",
+            "answer_text": "2022년 2학기에 실행한 취업후상환학자금대출 대출잔액은 경상남도가 16,955,961,030원이고 경상북도는 12,845,029,522원으로, 경상남도가 경상북도보다 4,110,931,508원 많다.",
+            "citations": [
+              "R0920",
+              "R0443"
+            ],
+            "abstained": false
+          }
+        }
+      }
+    ]
+  }
+}
