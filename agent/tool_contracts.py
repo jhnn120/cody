@@ -59,8 +59,12 @@ SEARCH_DOCS_SPEC = _tool(
     {"query": {"type": "string", "description": "검색어"}}, ["query"])
 
 QUERY_TABLE_SPEC = _tool(
-    "query_table", "지표 표에서 조건에 맞는 행을 조회한다.",
-    {"filters": {"type": "object", "description": "{열 이름: 값} 형식의 조건"},
+    "query_table",
+    "지표 표에서 조건에 맞는 행을 조회한다. 결과는 최대 30행이므로 아는 조건"
+    "(product, region, loan_year, semester, interest_rate)을 모두 filters에 넣는다.",
+    {"filters": {"type": "object", "description":
+                 "{열 이름: 값} 형식의 조건. loan_year, semester, interest_rate는 단위 없는 숫자. "
+                 "예: {\"loan_year\": 2017, \"semester\": 2}"},
      "columns": {"type": "array", "items": {"type": "string"}, "description": "가져올 열 이름"}},
     ["filters", "columns"])
 

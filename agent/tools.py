@@ -1,11 +1,19 @@
 """도구 구현. 오류가 나도 예외를 올리지 않고 {"error": 코드}를 돌려준다."""
 import json
 import math
+import re
 from pathlib import Path
 
 import joblib
 
 from kb_build.common import read_csv, read_jsonl
+
+
+def _number(value):
+    """'2학기', '2019년', '2.5%'처럼 단위가 붙은 값도 숫자로 읽는다."""
+    if isinstance(value, str):
+        value = re.sub(r"(학기|년|%)\s*$", "", value.strip())
+    return float(value)
 
 
 class Tools:
@@ -42,7 +50,7 @@ class Tools:
         if self.types.get(column) in ("integer", "number"):
             for v in values:
                 try:
-                    if float(row[column]) == float(v):
+                    if float(row[column]) == _number(v):
                         return True
                 except (TypeError, ValueError):
                     pass
@@ -67,7 +75,11 @@ class Tools:
         wanted = [c for c in columns if c != "row_id"]
         rows = [{"row_id": r["row_id"], **{c: self._convert(c, r[c]) for c in wanted}}
                 for r in found[:self.max_rows]]
-        return {"rows": rows, "total": len(found)}
+        out = {"rows": rows, "total": len(found)}
+        if len(found) > len(rows):
+            out["note"] = (f"{len(found)}행 중 {len(rows)}행만 표시함. 필요한 행이 없으면 "
+                           "loan_year, semester 등 조건을 filters에 추가해 다시 조회한다.")
+        return out
 
     def calculate(self, op=None, values=None):
         if op not in ("sum", "mean", "diff", "ratio", "pct_change"):

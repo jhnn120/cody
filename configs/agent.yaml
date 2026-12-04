@@ -23,8 +23,8 @@ baseline_max_steps: 2
 
 prompts:
   agent:
-    file: prompts/agent_v1.txt
-    version: agent-v1
+    file: prompts/agent_v2.txt
+    version: agent-v2
   baseline:
     file: prompts/baseline_v1.txt
     version: baseline-v1
