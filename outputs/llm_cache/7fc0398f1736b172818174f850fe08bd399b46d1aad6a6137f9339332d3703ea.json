@@ -1,0 +1,198 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n7. answer의 final_value에는 값만 적는다. 단위, 기호, 설명을 붙이지 않는다.\n   예: \"5년\"은 5, \"1,200만 원\"은 1200 (질문이 묻는 단위 기준), \"35%\"는 35\n8. 질문이 답의 형식을 지정하면 그대로 따른다. 날짜를 'M월 D일'로 요구하면 \"3월 5일\"처럼 적고 연도와 요일을 붙이지 않는다.\n"
+      },
+      {
+        "role": "user",
+        "content": "지표 표에서 대전광역시 취업후상환학자금대출 대출잔액은 2021년 1학기 실행분에서 2022년 1학기 실행분으로 몇 % 변했는가? 감소는 음수로 답하라."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_iumpeabd",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "취업후상환학자금대출",
+                  "region": "대전광역시"
+                },
+                "columns": [
+                  "row_id",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0020\", \"loan_year\": 2015, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 6323802711}, {\"row_id\": \"R0034\", \"loan_year\": 2025, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 12639239362}, {\"row_id\": \"R0060\", \"loan_year\": 2019, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 7182289269}, {\"row_id\": \"R0269\", \"loan_year\": 2012, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 4618714588}, {\"row_id\": \"R0288\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 9500334809}, {\"row_id\": \"R0376\", \"loan_year\": 2013, \"semester\": 3, \"interest_rate\": 1.7, \"balance\": 1284689}, {\"row_id\": \"R0480\", \"loan_year\": 2012, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 4224873199}, {\"row_id\": \"R0496\", \"loan_year\": 2022, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 8524712385}, {\"row_id\": \"R0539\", \"loan_year\": 2019, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 6158662291}, {\"row_id\": \"R0570\", \"loan_year\": 2015, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 5571609608}, {\"row_id\": \"R0580\", \"loan_year\": 2025, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 14570689229}, {\"row_id\": \"R0692\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 10300157513}, {\"row_id\": \"R0728\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 5918267512}, {\"row_id\": \"R0777\", \"loan_year\": 2016, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 5726239545}, {\"row_id\": \"R0893\", \"loan_year\": 2011, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 3634632286}, {\"row_id\": \"R0894\", \"loan_year\": 2010, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 2277302119}, {\"row_id\": \"R0895\", \"loan_year\": 2014, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 7371312880}, {\"row_id\": \"R0898\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 12392713118}, {\"row_id\": \"R0914\", \"loan_year\": 2020, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 6854797686}, {\"row_id\": \"R0915\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 7265977183}, {\"row_id\": \"R0957\", \"loan_year\": 2017, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 5227904058}, {\"row_id\": \"R0968\", \"loan_year\": 2018, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 5474709705}, {\"row_id\": \"R1035\", \"loan_year\": 2010, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 1669122083}, {\"row_id\": \"R1036\", \"loan_year\": 2011, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 3476133802}, {\"row_id\": \"R1037\", \"loan_year\": 2014, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 6691164784}, {\"row_id\": \"R1041\", \"loan_year\": 2024, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 12116015940}, {\"row_id\": \"R1056\", \"loan_year\": 2020, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 7268198203}, {\"row_id\": \"R1057\", \"loan_year\": 2021, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 7937545699}, {\"row_id\": \"R1177\", \"loan_year\": 2017, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 5226962710}, {\"row_id\": \"R1185\", \"loan_year\": 2018, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 5000423323}], \"total\": 33, \"note\": \"33행 중 30행만 표시함. 필요한 행이 없으면 loan_year, semester 등 조건을 filters에 추가해 다시 조회한다.\"}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다. 결과는 최대 30행이므로 아는 조건(product, region, loan_year, semester, interest_rate)을 모두 filters에 넣는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건. loan_year, semester, interest_rate는 단위 없는 숫자. 예: {\"loan_year\": 2017, \"semester\": 2}"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_qlclyp14",
+        "function": {
+          "index": 0,
+          "name": "query_table",
+          "arguments": {
+            "filters": {
+              "loan_year": 2021,
+              "product": "취업후상환학자금대출",
+              "region": "대전광역시",
+              "semester": 1
+            },
+            "columns": [
+              "row_id",
+              "balance"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

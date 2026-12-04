@@ -1,0 +1,20 @@
+{"question_id": "eval_q001", "final_value": null, "answer_text": "2022 년 기준 취업 후 상환 학자금 대출의 상환 기준 소득은 연 2,679 만 원입니다.", "citations": ["D02#c013"], "abstained": false}
+{"question_id": "eval_q002", "final_value": "4월 24일", "answer_text": "2025학년도 1학기 등록금 대출은 4월 24일까지 신청할 수 있습니다.", "citations": ["D03#c001"], "abstained": false}
+{"question_id": "eval_q003", "final_value": 1000, "answer_text": "AI학업장려 학자금대출의 개인 총 한도는 1,000만 원입니다.", "citations": ["D07#c007"], "abstained": false}
+{"question_id": "eval_q004", "final_value": 3, "answer_text": "교육부장관은 사망 또는 장애인에 대한 채무면제 고시의 타당성을 매 3년마다 검토하여 개선 등의 조치를 하여야 한다.", "citations": ["D08#c006"], "abstained": false}
+{"question_id": "eval_q005", "final_value": 909490377, "answer_text": "지표 표에서 세종시, 2020년 2학기 실행, 취업후상환학자금대출의 대출잔액은 909,490,377 원입니다.", "citations": ["R0254"], "abstained": false}
+{"question_id": "eval_q006", "final_value": 6200638814, "answer_text": "전라남도, 2021년 2학기 실행, 취업후상환학자금대출의 대출잔액은 6,200,638,814 원입니다.", "citations": ["R0388"], "abstained": false}
+{"question_id": "eval_q007", "final_value": 7685419, "answer_text": "충청북도, 2015년 2학기 실행, 금리 2.7%인 일반상환학자금대출의 생활비 연체잔액은 7,685,419원입니다.", "citations": ["R0203"], "abstained": false}
+{"question_id": "eval_q008", "final_value": 4944077358, "answer_text": "경상남도, 2019년 1학기 실행, 금리 2.2%인 일반상환학자금대출의 대출잔액은 4,944,077,358원입니다.", "citations": ["R1318"], "abstained": false}
+{"question_id": "eval_q009", "final_value": 15225069840, "answer_text": "충청남도의 2020 년 1 학기와 2 학기 실행 취업후상환학자금대출 대출잔액 합계는 15,225,069,840 원입니다.", "citations": ["R0793", "R1352"], "abstained": false}
+{"question_id": "eval_q010", "final_value": 4110931508, "answer_text": "2022년 2학기에 실행한 취업후상환학자금대출 대출잔액은 경상남도가 16,955,961,030원이고 경상북도는 12,845,029,522원으로, 경상남도가 경상북도보다 4,110,931,508원 많다.", "citations": ["R0920", "R0443"], "abstained": false}
+{"question_id": "eval_q011", "final_value": -2.02405875029629, "answer_text": "전라북도 취업후상환학자금대출 대출잔액은 2020 년 1 학기 실행분에서 2021 년 1 학기 실행분으로 약 -2.02 % 변했다.", "citations": ["R0609", "R0133"], "abstained": false}
+{"question_id": "eval_q012", "final_value": 3.06, "answer_text": "강원도 대출잔액은 제주도 대출잔액의 약 3.06배입니다.", "citations": ["R0963", "R1183"], "abstained": false}
+{"question_id": "eval_q013", "final_value": 13975581772, "answer_text": "2019년 금리는 2.2%이며, 인천광역시에서 2019년 1학기와 2학기에 실행한 일반상환학자금대출 중 해당 금리인 행의 대출잔액 합계는 13,975,581,772 원입니다.", "citations": ["D06#c001", "R0045", "R0528"], "abstained": false}
+{"question_id": "eval_q014", "final_value": 2012, "answer_text": "취업 후 상환 학자금대출 제도는 2012 년에 시작되었으며, 부산광역시에서 해당 연도 1 학기와 2 학기에 실행된 대출잔액 합계는 21,986,867,403 원입니다.", "citations": ["R0939", "R1157"], "abstained": false}
+{"question_id": "eval_q015", "final_value": 73737921451, "answer_text": "생활비대출 개인 총한도는 2026학년도 2학기부터 도입되었으며, 직전 연도인 2025년의 1학기와 2학기에 서울특별시에서 실행한 취업후상환학자금대출 대출잔액 평균은 73,737,921,451원입니다.", "citations": ["D06#c002", "R0231", "R0382"], "abstained": false}
+{"question_id": "eval_q016", "final_value": -66.75, "answer_text": "금리 1.7%로 유지된 기간이 시작된 해는 2021년이며, 대전광역시 취업후상환학자금대출 대출잔액은 2021년 1학기에서 2024년 1학기로 66.75% 증가했습니다.", "citations": ["D03#c001", "R0915", "R1041"], "abstained": false}
+{"question_id": "eval_q017", "final_value": null, "answer_text": "제공된 자료에는 2027 년 학자금 상환 기준 소득 정보가 없습니다. 2025 년도 기준만 언급되어 있습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q018", "final_value": null, "answer_text": "제공된 자료에 2026학년도 1학기 학자금대출 상담 전화의 평균 대기 시간 정보가 없습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q019", "final_value": null, "answer_text": "지표 표에는 성별 정보가 포함되어 있지 않아 서울특별시의 취업후상환학자금대출을 갚고 있는 남성 비율을 계산할 수 없습니다.", "citations": [], "abstained": true}
+{"question_id": "eval_q020", "final_value": null, "answer_text": "제공된 자료에는 2025년에 장애로 인해 학자금대출 채무를 면제받은 사람의 구체적인 인원이 포함되어 있지 않습니다.", "citations": [], "abstained": true}

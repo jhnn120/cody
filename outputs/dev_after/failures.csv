@@ -1,0 +1,6 @@
+question_id,qtype,flags,answer_text
+dev_q002,document_fact,wrong_answer,2024학년도 2학기 등록금 대출의 신청 마감일은 10월 24일입니다.
+dev_q004,document_fact,wrong_answer,2024학년도 2학기부터 연체 시 신용도 판단 정보(신용불량자) 등록 유예 기간은 졸업 후 2년에서 3년으로 확대되었습니다.
+dev_q016,table_lookup,wrong_answer,"제주도에서 2023년 1학기 실행된 일반상환학자금대출의 대출잔액은 총 2,442,450,942원입니다."
+dev_q021,table_calc,wrong_answer;calc_mismatch,대전광역시 취업후상환학자금대출 대출잔액은 2021년 1학기 실행분에서 2022년 1학기 실행분으로 약 14.77% 감소했다.
+dev_q031,doc_plus_calc,wrong_answer;calc_mismatch,"취업 후 상환 학자금대출의 이자 면제 대상이 기준중위소득 이하 가구까지 처음 확대된 학년도와 학기는 2024학년도 2학기이며, 서울특별시 취업후상환학자금대출 대출잔액은 직전 학기 실행분에서 약 -18.4% 감소했습니다."
