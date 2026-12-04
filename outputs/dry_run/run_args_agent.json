@@ -1,0 +1,22 @@
+{
+  "command": "python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dry_run.jsonl --output outputs/dry_run",
+  "config": "configs/agent.yaml",
+  "inputs": [
+    "configs/agent.yaml",
+    "data/eval/questions_dry_run.jsonl",
+    "prompts/agent_v1.txt",
+    "data/kb/chunks.jsonl",
+    "data/kb/policy_table.csv",
+    "data/kb/table_schema.json",
+    "data/kb/index/tfidf.joblib"
+  ],
+  "outputs": [
+    "outputs/dry_run/answers.jsonl",
+    "outputs/dry_run/run_args_agent.json",
+    "outputs/dry_run/traces/dry_run_q001.jsonl",
+    "outputs/dry_run/traces/dry_run_q002.jsonl",
+    "outputs/dry_run/traces/dry_run_q003.jsonl",
+    "outputs/dry_run/traces/dry_run_q004.jsonl",
+    "outputs/dry_run/traces/dry_run_q005.jsonl"
+  ]
+}
