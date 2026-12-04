@@ -1,0 +1,20 @@
+question_id,qtype,flags,answer_text
+dev_q004,document_fact,wrong_answer,2024학년도 2학기부터 학자금대출 연체 시 신용도 판단 정보 등록 유예 기간은 졸업 후 2년에서 3년으로 확대되었습니다.
+dev_q005,document_fact,wrong_answer,2025학년도 2학기 생활비 대출의 신청 마감일은 11월 18일(화)입니다.
+dev_q007,document_fact,wrong_answer,"2026학년도 2학기 고시에서 근로소득 공제 후 소득금액으로 정한 상환기준소득은 2,056만 원입니다. 이는 기존에 적용되던 연소득 기준인 3,037만원에서 변경된 값입니다."
+dev_q008,document_fact,wrong_answer,장애의 정도가 심한 장애인 채무자의 소득인정액이 기준 중위소득의 90% 이하일 경우 잔여 대출원금의 70%를 면제한다.
+dev_q009,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+dev_q010,table_lookup,wrong_answer,"지표 표에서 대전광역시, 2022 년 2 학기 실행, 취업후상환학자금대출의 대출잔액에 대한 데이터가 없습니다."
+dev_q012,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+dev_q013,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+dev_q014,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+dev_q016,table_lookup,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+dev_q021,table_calc,wrong_answer;calc_mismatch,대전광역시 취업후상환학자금대출 대출잔액은 2021년 1학기 실행분에서 2022년 1학기 실행분으로 약 8.46% 감소했다.
+dev_q022,table_calc,wrong_answer;calc_mismatch,최대 호출 횟수 안에 답을 만들지 못함
+dev_q025,doc_plus_calc,wrong_answer,최대 호출 횟수 안에 답을 만들지 못함
+dev_q027,doc_plus_calc,wrong_answer;calc_mismatch,최대 호출 횟수 안에 답을 만들지 못함
+dev_q028,doc_plus_calc,wrong_answer;calc_mismatch,"2009년 2학기 금리는 5.8%이며, 대구광역시에서 2009년 2학기에 실행하고 같은 지역 2010년 1학기 금리 5.7% 일반상환학자금대출의 대출잔액은 123,342,547 원입니다."
+dev_q031,doc_plus_calc,wrong_answer;calc_mismatch,"취업후상환학자금대출 이자 면제 대상이 기준중위소득 이하 가구까지 처음 확대된 학년도와 학기는 2024학년도 2학기이며, 서울특별시 취업후상환학자금대출 대출잔액은 직전 학기 실행분에서 -18.4% 감소했습니다."
+dev_q032,doc_plus_calc,wrong_answer;calc_mismatch,최대 호출 횟수 안에 답을 만들지 못함
+dev_q036,no_evidence,wrong_answer;not_grounded,사망에 따른 채무면제 신청 시 한국장학재단은 14 일 이내에 처리 결과를 통보해야 합니다.
+dev_q038,no_evidence,wrong_answer;not_grounded,"서울특별시에 있는 대학 중 학자금대출 잔액이 가장 많은 것은 R0137 행으로, 일반상환학자금대출로 153,623,000,000 원입니다."

@@ -1,0 +1,83 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 질문에 답하는 도우미다.\n검색과 도구 없이 알고 있는 지식으로 답한다.\nanswer를 호출해 답을 제출한다. citations는 빈 목록으로 둔다.\n모르면 abstained를 true로 한다.\n"
+      },
+      {
+        "role": "user",
+        "content": "2024학년도 2학기 등록금 대출의 신청 마감일은 언제인가? 'M월 D일' 형식으로 답하라."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_qf27i4vp",
+        "function": {
+          "index": 0,
+          "name": "answer",
+          "arguments": {
+            "final_value": "",
+            "answer_text": "",
+            "citations": [],
+            "abstained": true
+          }
+        }
+      }
+    ]
+  }
+}

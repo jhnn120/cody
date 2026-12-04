@@ -1,0 +1,226 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "지표 표에서 서울특별시에서 2013년에 실행한 일반상환학자금대출의 모든 학기, 모든 금리 행의 대출잔액 합계는 몇 원인가?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_twph1o4j",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "일반상환학자금대출",
+                  "region": "서울특별시"
+                },
+                "columns": [
+                  "row_id",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0054\", \"loan_year\": 2017, \"semester\": 2, \"interest_rate\": 2.25, \"balance\": 20343922203}, {\"row_id\": \"R0057\", \"loan_year\": 2012, \"semester\": 2, \"interest_rate\": 3.9, \"balance\": 794623532}, {\"row_id\": \"R0103\", \"loan_year\": 2016, \"semester\": 2, \"interest_rate\": 2.5, \"balance\": 14742144820}, {\"row_id\": \"R0109\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 63533196226}, {\"row_id\": \"R0117\", \"loan_year\": 2015, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 19698536139}, {\"row_id\": \"R0137\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 153623000000}, {\"row_id\": \"R0153\", \"loan_year\": 2011, \"semester\": 2, \"interest_rate\": 4.9, \"balance\": 804303152}, {\"row_id\": \"R0223\", \"loan_year\": 2010, \"semester\": 2, \"interest_rate\": 5.2, \"balance\": 524911980}, {\"row_id\": \"R0250\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 9564437563}, {\"row_id\": \"R0251\", \"loan_year\": 2019, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 41854584567}, {\"row_id\": \"R0292\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 117599000000}, {\"row_id\": \"R0323\", \"loan_year\": 2017, \"semester\": 1, \"interest_rate\": 2.5, \"balance\": 18185547802}, {\"row_id\": \"R0344\", \"loan_year\": 2015, \"semester\": 2, \"interest_rate\": 2.7, \"balance\": 10449387239}, {\"row_id\": \"R0399\", \"loan_year\": 2019, \"semester\": 1, \"interest_rate\": 2.2, \"balance\": 39413268635}, {\"row_id\": \"R0499\", \"loan_year\": 2023, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 119298000000}, {\"row_id\": \"R0515\", \"loan_year\": 2013, \"semester\": 3, \"interest_rate\": 2.9, \"balance\": 3080990}, {\"row_id\": \"R0537\", \"loan_year\": 2012, \"semester\": 1, \"interest_rate\": 3.9, \"balance\": 770700641}, {\"row_id\": \"R0589\", \"loan_year\": 2021, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 66587061847}, {\"row_id\": \"R0613\", \"loan_year\": 2024, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 150100000000}, {\"row_id\": \"R0626\", \"loan_year\": 2011, \"semester\": 1, \"interest_rate\": 4.9, \"balance\": 573581330}, {\"row_id\": \"R0676\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 83819656672}, {\"row_id\": \"R0809\", \"loan_year\": 2018, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 31640858589}, {\"row_id\": \"R0825\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 3977449246}, {\"row_id\": \"R0838\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 1254540455}, {\"row_id\": \"R0912\", \"loan_year\": 2016, \"semester\": 1, \"interest_rate\": 2.7, \"balance\": 13169586895}, {\"row_id\": \"R0975\", \"loan_year\": 2014, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 16058318049}, {\"row_id\": \"R0976\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 673219579}, {\"row_id\": \"R0980\", \"loan_year\": 2025, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 176526000000}, {\"row_id\": \"R0988\", \"loan_year\": 2020, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 1125147077}, {\"row_id\": \"R0989\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 654261094}], \"total\": 42}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_09v90rmm",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2013,
+                  "product": "일반상환학자금대출",
+                  "region": "서울특별시"
+                },
+                "columns": [
+                  "row_id",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0515\", \"loan_year\": 2013, \"semester\": 3, \"interest_rate\": 2.9, \"balance\": 3080990}, {\"row_id\": \"R0825\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 3977449246}, {\"row_id\": \"R1313\", \"loan_year\": 2013, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 4505218123}], \"total\": 3}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_betlw0p9",
+        "function": {
+          "index": 0,
+          "name": "calculate",
+          "arguments": {
+            "op": "sum",
+            "values": [
+              3080990,
+              3977449246,
+              4505218123
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

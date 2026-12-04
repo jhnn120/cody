@@ -1,0 +1,272 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "지표 표에서 대전광역시, 2022년 2학기 실행, 취업후상환학자금대출의 대출잔액은 몇 원인가?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_ejflrs0t",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2022,
+                  "product": "취업후상환학자금대출",
+                  "region": "대전광역시",
+                  "semester": "2학기"
+                },
+                "columns": [
+                  "row_id",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"error\": \"NO_ROWS\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_ttaipo20",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2022,
+                  "product": "취업후상환학자금대출",
+                  "region": "대전광역시",
+                  "semester": "2학기"
+                },
+                "columns": [
+                  "row_id",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"error\": \"NO_ROWS\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_o6l5ae3f",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2022,
+                  "product": "취업후상환학자금대출",
+                  "region": "대전광역시",
+                  "semester": "2학기"
+                },
+                "columns": [
+                  "row_id",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"error\": \"NO_ROWS\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_h00riz58",
+            "function": {
+              "index": 0,
+              "name": "search_docs",
+              "arguments": {
+                "query": "취업후상환학자금대출 대전광역시 2022년 2학기 대출잔액"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "search_docs",
+        "content": "{\"hits\": [{\"chunk_id\": \"D06#c004\", \"score\": 0.1196, \"text\": \"※ 국정과제(99-3) 인공지능(AI), 소프트웨어(SW)분야 교육자금 대출 제도 도입\\n* 사전신청(’26.5.22.~6.22.) : 국가장학금, 취업 후·일반 상환 학자금대출과 함께 통합 신청\\n** 본 신청(’26.7.1.~11.17.) : ’26학년도 2학기 학자금대출 신청 및 대출 실행(~11.18.) 가능\\n최교진 교육부 장관은 “청년들이 등록금과 생활비 부담을 덜고 학업에 전념할 수 있도록 저금리 학자금대출 기조를 유지해 나갈 것이다.”라고 말하며, “앞으로도 청년들의 안정적인 학업 수행과 사회 진출을 든든하게 뒷받침하기 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1. 학자금대출 제도 비교 (2026학년도 2학기 기준)2. 2026학년도 2학기 학자금대출 포스터\\n붙임 1 |  | 학자금대출 제도 비교 ※ ’26학년도 2학기 기준\\n구분 |  | 취업 후 상환 학자금대출 | 일반 상환 학자금대출\\n신청 대상 | 대상 |  | ㆍ교육부 또는 재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생(학점인정 교육기관, 외국대학 제외) | ㆍ국내 고등교육기관 학부생, 전문기술석사 및 대학원생, 학점인정 교육기관 학습자 (외국대학 제외)\\n연령 |  | 학부 | ㆍ만 35세 이하 (선취업 후진학자 등은 만 45세까지) | 공통 | ㆍ만 55세 이하 (만 55세 이전 입학자는 만 59세까지)\\n대학원 | ㆍ만 40세 이하\"}, {\"chunk_id\": \"D07#c016\", \"score\": 0.1188, \"text\": \"전문 대학 | 학자금대출 일부 제한 | -\\n학자금대출 전부 제한 | 광양보건대, 나주대, 부산예술대, 송호대, 수원과학대, 영남외국어대, 웅지세무대\\n※ 학자금 범위 : 「한국장학재단 설립 등에 관한 법률」 제4조(학자금 지원의 범위)에 따라 등록금과 숙식비, 교재구입비, 어학연수비 및 교통비 등의 생활비(AI학업장려 학자금대출 포함) ※ 대출신청자의 등록(예정)대학에서 관리자포털에 업로드한 수납원장 상의 등록금액(장학금 차감 이전 금액)에 제한등급별 대출비율 적용(장학금 수령 등에 따른 등록금 우선감면 이후, 신청자의 실납부 등록금에 비율을 적용하는 것이 아님)\\n③ 2026학년도 전 학자금 지원 제한 대학에 당시 입학했던 재학생은 해당 학교가 2026학년도에도 연속하여 학자금 지원 제한대학에 선정되었을 경우 ‘기존 제한’과 ‘2026학년도 학자금대출 제한’ 중, 각 대출별(일반상환·취업후상환)로 학생에게 유리한 사항을 적용하며, 학자금대출 제한이 해제될 경우, 이후 계속 해제된다.\\n④ 아래 각 호에 해당하는 경우, 취업 후 상환 학자금대출을 제한한다.\\n1. 신입생군 대출자 중 대학을 미등록하고 해당 학기 학자금대출을 상환하지 아니한 자\\n2. 신입생군 대출자 중 최초 대출 실행 대학과 최종 등록한 대학의 등록금 차액을 상환하지 않은 자(다만, 상환해야 할 금액이 10만 원 이하인 경우 제외)\"}, {\"chunk_id\": \"D03#c001\", \"score\": 0.1159, \"text\": \"광부 | 보도자료 | \\n배포 | 2024. 12. 31.(화) 08:30 |  | 보도시점 | (인터넷)2025. 1. 1.(수)12:00\\n(지 면)2025. 1. 2.(목)조간\\n2025학년도 1학기 학자금 대출 1월 3일부터 신청하세요!\\n- 2025학년도 학자금 대출은 1.7% 저금리로 지속 유지 - 등록금 대출은 4월 24일(목)까지, 생활비 대출은 5월 20일(화)까지 신청\\n교육부(부총리 겸 교육부 장관 이주호)와 한국장학재단(이사장 배병일)은 1월 3일(금)부터 2025학년도 1학기 학자금 대출 신청·접수를 받는다.\\n학생 본인이 한국장학재단 누리집(www.kosaf.go.kr) 또는 모바일 앱을 통해 2025학년도 1학기 등록금 대출은 4월 24일(목)까지, 생활비 대출(학기당 200만원, 연간 400만 원)은 5월 20일(화)까지 신청하면 된다.\\n교육부는 대학생들의 학자금을 지원하기 위해 2012년부터 학자금 대출(일반상환 학자금 대출, 취업 후 상환 학자금 대출)을 지원하고 있다. 내년에도 고물가·고금리로 인한 대학생들의 학자금 부담을 낮추기 위해 2025학년도 1학기 학자금 대출 금리를 2024학년도와 동일한 1.7%로 지속 유지한다.\\n< 학자금 대출 금리 주요 변동 추이 >\\n2009년 | 2012년 | 2015년 | 2019년 | 2020년 | 2021년~2024년\"}, {\"chunk_id\": \"D01#c001\", \"score\": 0.1114, \"text\": \" | 보 도 자 료 | \\n보도 일시 | (인터넷)2022. 12. 13.(화) 국무회의 종료 시 (지 면)2022. 12. 13.(화) 국무회의 종료 시 | 배포 일시 | 2022. 12. 13.(화) 08:30\\n취업 후 상환 학자금대출 대상을 특수․전문대학원생까지 확대\\n- 취업 후 학자금 상환 특별법 시행령 일부개정령안 국무회의 통과 -\\n주요 내용 □ 2023년부터 취업 후 상환 학자금 대출 대학원생의 범위를 기존 ‘일반대학원 또는 전문기술석사 과정 재학생’에서 ‘특수․전문대학원 재학생’까지 확대 □ 2023학년도 1학기 취업 후 상환 학자금 대출 신청을 희망하는 대학원생은 12월 29일(목)까지 학자금지원 구간 산정을 위한 ‘사전신청’ 이용을 권장\\n□ 교육부는 12월 13일(화), 국무회의에서 「취업 후 학자금 상환 특별법 시행령」 일부개정령안이 심의·의결되었다고 밝혔다.\\nㅇ 이번 시행령 개정을 통해 법률에서 대통령령에 위임한 취업 후 상환 학자금 대출을 지원 받을 수 있는 대학원생의 범위를 기존 ‘일반대학원의 석․박사 또는 전문기술석사 과정 이수자’에서 ‘특수․전문대학원의 석․박사 과정 이수자’까지 확대한다.\\n□ ‘취업 후 상환 학자금 대출’은 대학생의 학비부담 경감을 위해 재학 기간에는 상환을 유예하고 취업 등 일정기준의 소득이 발생한 때부터 상환토록 하는 대표적인 학자금대출 제도(2010년~)이다.\"}]}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_j3g5s2x0",
+        "function": {
+          "index": 0,
+          "name": "answer",
+          "arguments": {
+            "final_value": "",
+            "answer_text": "지표 표에서 대전광역시, 2022 년 2 학기 실행, 취업후상환학자금대출의 대출잔액에 대한 데이터가 없습니다.",
+            "citations": [],
+            "abstained": true
+          }
+        }
+      }
+    ]
+  }
+}

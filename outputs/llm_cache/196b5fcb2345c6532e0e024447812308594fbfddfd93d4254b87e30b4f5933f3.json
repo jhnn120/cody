@@ -1,0 +1,273 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "2026학년도 2학기 AI학업장려 학자금대출을 신청한 학생은 모두 몇 명인가?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_wm58v7d2",
+            "function": {
+              "index": 0,
+              "name": "search_docs",
+              "arguments": {
+                "query": "2026학년도 2학기 AI학업장려 학자금대출 신청자 수"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "search_docs",
+        "content": "{\"hits\": [{\"chunk_id\": \"D06#c004\", \"score\": 0.2247, \"text\": \"※ 국정과제(99-3) 인공지능(AI), 소프트웨어(SW)분야 교육자금 대출 제도 도입\\n* 사전신청(’26.5.22.~6.22.) : 국가장학금, 취업 후·일반 상환 학자금대출과 함께 통합 신청\\n** 본 신청(’26.7.1.~11.17.) : ’26학년도 2학기 학자금대출 신청 및 대출 실행(~11.18.) 가능\\n최교진 교육부 장관은 “청년들이 등록금과 생활비 부담을 덜고 학업에 전념할 수 있도록 저금리 학자금대출 기조를 유지해 나갈 것이다.”라고 말하며, “앞으로도 청년들의 안정적인 학업 수행과 사회 진출을 든든하게 뒷받침하기 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1. 학자금대출 제도 비교 (2026학년도 2학기 기준)2. 2026학년도 2학기 학자금대출 포스터\\n붙임 1 |  | 학자금대출 제도 비교 ※ ’26학년도 2학기 기준\\n구분 |  | 취업 후 상환 학자금대출 | 일반 상환 학자금대출\\n신청 대상 | 대상 |  | ㆍ교육부 또는 재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생(학점인정 교육기관, 외국대학 제외) | ㆍ국내 고등교육기관 학부생, 전문기술석사 및 대학원생, 학점인정 교육기관 학습자 (외국대학 제외)\\n연령 |  | 학부 | ㆍ만 35세 이하 (선취업 후진학자 등은 만 45세까지) | 공통 | ㆍ만 55세 이하 (만 55세 이전 입학자는 만 59세까지)\\n대학원 | ㆍ만 40세 이하\"}, {\"chunk_id\": \"D05#c001\", \"score\": 0.2219, \"text\": \"광부 | 보도자료 | \\n배포 | 2026. 1. 2.(금) 15:00 |  | 보도시점 | (인터넷) 2026. 1. 4.(일) 9:00\\n(지 면) 2026. 1. 5.(월) 조간\\n2026학년도 1학기 학자금대출 1월 5일부터 신청하세요!\\n- 학자금대출 금리는 6년 연속 1.7% 저금리 동결 - 취업 후 상환 등록금 대출은 전체 대학(원)생으로 지원대상 전면 확대 - 1월 5일(월)부터 신청‧접수 실시, 5월 20일(수)까지 신청 가능 【국정과제(89-4)】 청년 교육·복지 등 기본생활 지원 확대 관련\\n교육부(장관 최교진)와 한국장학재단(이사장 배병일)은 1월 5일(월)부터 2026학년도 1학기 학자금대출 신청·접수를 받는다.\\n2026학년도 1학기 학자금대출은 학생 본인이 한국장학재단의 누리집(www.kosaf.go.kr) 또는 이동통신 앱을 통해 신청할 수 있으며, 신청 기간은 등록금 대출과 생활비 대출(학기당 200만 원, 연간 400만 원) 모두 5월 20일(수)까지이다. 학자금대출 신청 시에는 심사 기간(약 8주)을 고려해 미리 신청해야 등록금 납부 기간 등 필요한 때에 적절하게 이용할 수 있다.\"}, {\"chunk_id\": \"D07#c016\", \"score\": 0.2183, \"text\": \"전문 대학 | 학자금대출 일부 제한 | -\\n학자금대출 전부 제한 | 광양보건대, 나주대, 부산예술대, 송호대, 수원과학대, 영남외국어대, 웅지세무대\\n※ 학자금 범위 : 「한국장학재단 설립 등에 관한 법률」 제4조(학자금 지원의 범위)에 따라 등록금과 숙식비, 교재구입비, 어학연수비 및 교통비 등의 생활비(AI학업장려 학자금대출 포함) ※ 대출신청자의 등록(예정)대학에서 관리자포털에 업로드한 수납원장 상의 등록금액(장학금 차감 이전 금액)에 제한등급별 대출비율 적용(장학금 수령 등에 따른 등록금 우선감면 이후, 신청자의 실납부 등록금에 비율을 적용하는 것이 아님)\\n③ 2026학년도 전 학자금 지원 제한 대학에 당시 입학했던 재학생은 해당 학교가 2026학년도에도 연속하여 학자금 지원 제한대학에 선정되었을 경우 ‘기존 제한’과 ‘2026학년도 학자금대출 제한’ 중, 각 대출별(일반상환·취업후상환)로 학생에게 유리한 사항을 적용하며, 학자금대출 제한이 해제될 경우, 이후 계속 해제된다.\\n④ 아래 각 호에 해당하는 경우, 취업 후 상환 학자금대출을 제한한다.\\n1. 신입생군 대출자 중 대학을 미등록하고 해당 학기 학자금대출을 상환하지 아니한 자\\n2. 신입생군 대출자 중 최초 대출 실행 대학과 최종 등록한 대학의 등록금 차액을 상환하지 않은 자(다만, 상환해야 할 금액이 10만 원 이하인 경우 제외)\"}, {\"chunk_id\": \"D05#c004\", \"score\": 0.215, \"text\": \"’25-2학기 | ’26-1학기~ | ’25-2학기 | ’26-1학기~\\n등록금(전면확대) | 9구간 이하 | 10구간 이하 | 4구간 이하 | 10구간 이하\\n생활비(선별개선) | 8구간 이하* | 8구간 이하* | 4구간 이하 | 6구간 이하\\n* 9구간 중 긴급생계곤란자 지원 유지(긴급생계곤란자 유형 변동 없음)\\n최교진 교육부 장관은 “이번에 반영된 대출금리 유지와 취업 후 상환 학자금대출 신청 대상 확대 조치는 청년들이 학업에 집중할 수 있도록 지원하고, 사회 진입 초기의 경제적 부담을 완화하는 데 기여할 것이라고 기대된다.”라며, “대출을 희망하는 학생들은 신청 기간 내에 꼭 신청해 혜택을 받기 바라며, 앞으로도 청년들이 도움이 된다고 체감할 수 있는 학자금 지원 방안 마련을 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1. 2026학년도 1학기 학자금대출 신청 홍보 포스터2. 학자금대출 제도 비교 (2026학년도 1학기 기준)\\n붙임 1 |  | 2026학년도 1학기 학자금대출 신청 홍보 포스터\\n붙임 2 |  | 학자금대출 제도 비교 ※ ’26학년도 1학기 기준\\n구분 |  | 취업 후 상환 학자금대출 | 일반 상환 학자금대출\"}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_zljbzm6y",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "AI학업장려학자금대출"
+                },
+                "columns": [
+                  "row_id",
+                  "product",
+                  "region",
+                  "loan_year",
+                  "semester"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"error\": \"NO_ROWS\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_5crlyurw",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "AI학업장려학자금대출"
+                },
+                "columns": [
+                  "row_id",
+                  "product",
+                  "region",
+                  "loan_year",
+                  "semester"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"error\": \"NO_ROWS\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_gngh3s9p",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {},
+                "columns": [
+                  "row_id",
+                  "product",
+                  "region",
+                  "loan_year",
+                  "semester"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0001\", \"product\": \"취업후상환학자금대출\", \"region\": \"인천광역시\", \"loan_year\": 2019, \"semester\": 2}, {\"row_id\": \"R0002\", \"product\": \"일반상환학자금대출\", \"region\": \"부산광역시\", \"loan_year\": 2016, \"semester\": 1}, {\"row_id\": \"R0003\", \"product\": \"일반상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2010, \"semester\": 2}, {\"row_id\": \"R0004\", \"product\": \"취업후상환학자금대출\", \"region\": \"부산광역시\", \"loan_year\": 2023, \"semester\": 1}, {\"row_id\": \"R0005\", \"product\": \"일반상환학자금대출\", \"region\": \"전라북도\", \"loan_year\": 2013, \"semester\": 1}, {\"row_id\": \"R0006\", \"product\": \"일반상환학자금대출\", \"region\": \"강원도\", \"loan_year\": 2023, \"semester\": 2}, {\"row_id\": \"R0007\", \"product\": \"취업후상환학자금대출\", \"region\": \"전라남도\", \"loan_year\": 2013, \"semester\": 1}, {\"row_id\": \"R0008\", \"product\": \"일반상환학자금대출\", \"region\": \"대구광역시\", \"loan_year\": 2023, \"semester\": 1}, {\"row_id\": \"R0009\", \"product\": \"은행대출보증\", \"region\": \"경상북도\", \"loan_year\": 2007, \"semester\": 2}, {\"row_id\": \"R0010\", \"product\": \"은행대출보증\", \"region\": \"대전광역시\", \"loan_year\": 2006, \"semester\": 1}, {\"row_id\": \"R0011\", \"product\": \"취업후상환학자금대출\", \"region\": \"전라북도\", \"loan_year\": 2017, \"semester\": 1}, {\"row_id\": \"R0012\", \"product\": \"취업후상환학자금대출\", \"region\": \"경기도\", \"loan_year\": 2023, \"semester\": 2}, {\"row_id\": \"R0013\", \"product\": \"취업후상환학자금대출\", \"region\": \"세종시\", \"loan_year\": 2013, \"semester\": 1}, {\"row_id\": \"R0014\", \"product\": \"은행대출보증\", \"region\": \"대구광역시\", \"loan_year\": 2006, \"semester\": 2}, {\"row_id\": \"R0015\", \"product\": \"일반상환학자금대출\", \"region\": \"울산광역시\", \"loan_year\": 2017, \"semester\": 2}, {\"row_id\": \"R0016\", \"product\": \"일반상환학자금대출\", \"region\": \"경상남도\", \"loan_year\": 2020, \"semester\": 2}, {\"row_id\": \"R0017\", \"product\": \"일반상환학자금대출\", \"region\": \"경상남도\", \"loan_year\": 2021, \"semester\": 1}, {\"row_id\": \"R0018\", \"product\": \"일반상환학자금대출\", \"region\": \"울산광역시\", \"loan_year\": 2012, \"semester\": 2}, {\"row_id\": \"R0019\", \"product\": \"은행대출보증\", \"region\": \"제주도\", \"loan_year\": 2006, \"semester\": 2}, {\"row_id\": \"R0020\", \"product\": \"취업후상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2015, \"semester\": 1}, {\"row_id\": \"R0021\", \"product\": \"일반상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2022, \"semester\": 2}, {\"row_id\": \"R0022\", \"product\": \"일반상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2019, \"semester\": 2}, {\"row_id\": \"R0023\", \"product\": \"일반상환학자금대출\", \"region\": \"세종시\", \"loan_year\": 2016, \"semester\": 1}, {\"row_id\": \"R0024\", \"product\": \"취업후상환학자금대출\", \"region\": \"전라북도\", \"loan_year\": 2018, \"semester\": 2}, {\"row_id\": \"R0025\", \"product\": \"취업후상환학자금대출\", \"region\": \"세종시\", \"loan_year\": 2023, \"semester\": 1}, {\"row_id\": \"R0026\", \"product\": \"취업후상환학자금대출\", \"region\": \"경기도\", \"loan_year\": 2013, \"semester\": 2}, {\"row_id\": \"R0027\", \"product\": \"일반상환학자금대출\", \"region\": \"경상남도\", \"loan_year\": 2014, \"semester\": 2}, {\"row_id\": \"R0028\", \"product\": \"은행대출보증\", \"region\": \"경상남도\", \"loan_year\": 2007, \"semester\": 1}, {\"row_id\": \"R0029\", \"product\": \"취업후상환학자금대출\", \"region\": \"부산광역시\", \"loan_year\": 2013, \"semester\": 1}, {\"row_id\": \"R0030\", \"product\": \"일반상환학자금대출\", \"region\": \"제주도\", \"loan_year\": 2023, \"semester\": 1}], \"total\": 1374}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_hqwzrl9v",
+        "function": {
+          "index": 0,
+          "name": "answer",
+          "arguments": {
+            "final_value": "",
+            "answer_text": "자료에 AI학업장려 학자금대출 관련 데이터가 없습니다.",
+            "citations": [
+              "D05#c001",
+              "D06#c004"
+            ],
+            "abstained": true
+          }
+        }
+      }
+    ]
+  }
+}

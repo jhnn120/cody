@@ -1,0 +1,234 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "2024년 말 기준으로 학자금대출을 6개월 이상 연체한 대학생은 몇 명인가?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_syo0b1tb",
+            "function": {
+              "index": 0,
+              "name": "search_docs",
+              "arguments": {
+                "query": "2024 년 말 학자금 대출 연체 학생 수"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "search_docs",
+        "content": "{\"hits\": [{\"chunk_id\": \"D03#c001\", \"score\": 0.2186, \"text\": \"광부 | 보도자료 | \\n배포 | 2024. 12. 31.(화) 08:30 |  | 보도시점 | (인터넷)2025. 1. 1.(수)12:00\\n(지 면)2025. 1. 2.(목)조간\\n2025학년도 1학기 학자금 대출 1월 3일부터 신청하세요!\\n- 2025학년도 학자금 대출은 1.7% 저금리로 지속 유지 - 등록금 대출은 4월 24일(목)까지, 생활비 대출은 5월 20일(화)까지 신청\\n교육부(부총리 겸 교육부 장관 이주호)와 한국장학재단(이사장 배병일)은 1월 3일(금)부터 2025학년도 1학기 학자금 대출 신청·접수를 받는다.\\n학생 본인이 한국장학재단 누리집(www.kosaf.go.kr) 또는 모바일 앱을 통해 2025학년도 1학기 등록금 대출은 4월 24일(목)까지, 생활비 대출(학기당 200만원, 연간 400만 원)은 5월 20일(화)까지 신청하면 된다.\\n교육부는 대학생들의 학자금을 지원하기 위해 2012년부터 학자금 대출(일반상환 학자금 대출, 취업 후 상환 학자금 대출)을 지원하고 있다. 내년에도 고물가·고금리로 인한 대학생들의 학자금 부담을 낮추기 위해 2025학년도 1학기 학자금 대출 금리를 2024학년도와 동일한 1.7%로 지속 유지한다.\\n< 학자금 대출 금리 주요 변동 추이 >\\n2009년 | 2012년 | 2015년 | 2019년 | 2020년 | 2021년~2024년\"}, {\"chunk_id\": \"D02#c002\", \"score\": 0.1883, \"text\": \"- 7월 1일부터 취업 후 상환 학자금 대출의 이자 면제 대상을 기준중위소득 이하 가구 대학생까지 확대하고 상환유예 기간에도 이자 면제 - 2학기부터 취업 후 상환 등록금 대출을 학자금 지원 9구간까지 확대하고, 연체 시 신용도 판단 정보(신용불량자) 등록 유예 기간도 졸업 후 2년→3년으로 확대 - 7월 3일(수)부터 신청‧접수 실시, 등록금 대출은 10월 24일(목)까지, 생활비 대출은 11월 14일(목)까지 신청 가능\\n교육부(부총리 겸 교육부 장관 이주호)와 한국장학재단(이사장 배병일)은 2024학년도 2학기 학자금 대출 신청·접수를 7월 3일(수)부터 실시한다.\\n학자금 대출 신청은 학생 본인의 전자서명 수단을 사용하여 한국장학재단 누리집(www.kosaf.go.kr) 또는 이동통신 앱을 통해 가능하며, 등록금 대출은 10월 24일(목)까지, 생활비 대출은 11월 14일(목)까지 신청할 수 있다. 학자금 대출이 필요한 학생들은 학자금 지원 구간 산정 및 통지 기간(약 8주)을 고려하여, 대학의 등록 마감일로부터 적어도 8주 전에 신청해야 안정적으로 대출이 가능하다.\\n2024학년도 2학기 학자금 대출 금리는 고물가·고금리로 인한 대학생들의 학자금 부담을 낮추기 위해 1학기와 동일한 1.7%로, 4년 연속 동결한다.\\n< 학자금 대출 금리 현황 >\"}, {\"chunk_id\": \"D03#c002\", \"score\": 0.1863, \"text\": \"< 학자금 대출 금리 주요 변동 추이 >\\n2009년 | 2012년 | 2015년 | 2019년 | 2020년 | 2021년~2024년\\n5.8% | 3.9% | 2.7% | 2.2% | 1.85% | 1.7%\\n일반상환 학자금 대출은 대학(원)생에게 학자금(등록금과 생활비)을 지원하고 대출기간 동안 원리금을 분할하여 상환하도록 하는 제도로, 55세 이하인 대학생은 학자금 지원 구간에 상관없이 신청할 수 있다.\\n취업 후 상환 학자금 대출은 일정한 학자금 지원 구간 이내(등록금 대출의 경우 9구간 이하 등)의 대학(원)생에게 학자금(등록금과 생활비)을 대출해 주고 취업 후 학자금 상환 기준 소득 이상이 발생한 후부터 학자금 대출 원리금을 갚도록 하는 제도이다. 2025학년도 학자금 상환 기준 소득은 전년 대비 172만 원(6.42%) 인상*한 2,851만 원으로, 저소득 사회초년생의 취업 후 학자금 상환 부담이 낮아질 것으로 예상된다.\\n*「국민기초생활 보장법」상, 4인 가구 기준 중위소득이 인상(2024년, 6,876만원 → 2025년, 7,317만 원(6.42%↑))된 것에 따른 것\\n< 학자금 대출 제도 비교 >\\n구분 | 일반 상환 학자금대출 | 취업 후 상환 학자금대출(ICL)\"}, {\"chunk_id\": \"D02#c001\", \"score\": 0.1838, \"text\": \"광부 | 보도자료 | \\n배포 | 2024. 7. 2.(화) 08:30 |  | 보도시점 | (인터넷)2024. 7. 2.(화) 12:00\\n(지 면)2024. 7. 3.(수) 조간\\n2학기 학자금 대출 금리 1.7% 동결, 학자금 지원 5구간 이하 대출자 14만 명 이자 면제로 189억 원 부담 경감\\n- 7월 1일부터 취업 후 상환 학자금 대출의 이자 면제 대상을 기준중위소득 이하 가구 대학생까지 확대하고 상환유예 기간에도 이자 면제 - 2학기부터 취업 후 상환 등록금 대출을 학자금 지원 9구간까지 확대하고, 연체 시 신용도 판단 정보(신용불량자) 등록 유예 기간도 졸업 후 2년→3년으로 확대 - 7월 3일(수)부터 신청‧접수 실시, 등록금 대출은 10월 24일(목)까지, 생활비 대출은 11월 14일(목)까지 신청 가능\\n교육부(부총리 겸 교육부 장관 이주호)와 한국장학재단(이사장 배병일)은 2024학년도 2학기 학자금 대출 신청·접수를 7월 3일(수)부터 실시한다.\"}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "문서 검색 결과 연체 학생 수에 대한 구체적인 데이터는 찾지 못했습니다. 지표 표를 확인해 보겠습니다.",
+        "tool_calls": [
+          {
+            "id": "call_l86jzbij",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "overdue_living": null,
+                  "overdue_tuition": null
+                },
+                "columns": [
+                  "row_id",
+                  "product",
+                  "region",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance",
+                  "overdue_tuition",
+                  "overdue_living"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"error\": \"NO_ROWS\"}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_tsu62u1x",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {},
+                "columns": [
+                  "row_id",
+                  "product",
+                  "region",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance",
+                  "overdue_tuition",
+                  "overdue_living"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0001\", \"product\": \"취업후상환학자금대출\", \"region\": \"인천광역시\", \"loan_year\": 2019, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 15138258135, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0002\", \"product\": \"일반상환학자금대출\", \"region\": \"부산광역시\", \"loan_year\": 2016, \"semester\": 1, \"interest_rate\": 2.7, \"balance\": 2193934950, \"overdue_tuition\": 98098253, \"overdue_living\": 23960710}, {\"row_id\": \"R0003\", \"product\": \"일반상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2010, \"semester\": 2, \"interest_rate\": 5.2, \"balance\": 72410914, \"overdue_tuition\": 14112017, \"overdue_living\": 1240879}, {\"row_id\": \"R0004\", \"product\": \"취업후상환학자금대출\", \"region\": \"부산광역시\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 22831999059, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0005\", \"product\": \"일반상환학자금대출\", \"region\": \"전라북도\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 411147383, \"overdue_tuition\": 18352881, \"overdue_living\": 5156039}, {\"row_id\": \"R0006\", \"product\": \"일반상환학자금대출\", \"region\": \"강원도\", \"loan_year\": 2023, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 5720058077, \"overdue_tuition\": 91767377, \"overdue_living\": 62752386}, {\"row_id\": \"R0007\", \"product\": \"취업후상환학자금대출\", \"region\": \"전라남도\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 4330592541, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0008\", \"product\": \"일반상환학자금대출\", \"region\": \"대구광역시\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 12757962230, \"overdue_tuition\": 165912735, \"overdue_living\": 155074428}, {\"row_id\": \"R0009\", \"product\": \"은행대출보증\", \"region\": \"경상북도\", \"loan_year\": 2007, \"semester\": 2, \"interest_rate\": 6.66, \"balance\": 38470491, \"overdue_tuition\": 7272178, \"overdue_living\": 0}, {\"row_id\": \"R0010\", \"product\": \"은행대출보증\", \"region\": \"대전광역시\", \"loan_year\": 2006, \"semester\": 1, \"interest_rate\": 7.05, \"balance\": 633297, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0011\", \"product\": \"취업후상환학자금대출\", \"region\": \"전라북도\", \"loan_year\": 2017, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 5688530973, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0012\", \"product\": \"취업후상환학자금대출\", \"region\": \"경기도\", \"loan_year\": 2023, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 79353374697, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0013\", \"product\": \"취업후상환학자금대출\", \"region\": \"세종시\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 255274174, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0014\", \"product\": \"은행대출보증\", \"region\": \"대구광역시\", \"loan_year\": 2006, \"semester\": 2, \"interest_rate\": 6.84, \"balance\": 38396542, \"overdue_tuition\": 373848, \"overdue_living\": 0}, {\"row_id\": \"R0015\", \"product\": \"일반상환학자금대출\", \"region\": \"울산광역시\", \"loan_year\": 2017, \"semester\": 2, \"interest_rate\": 2.25, \"balance\": 718012313, \"overdue_tuition\": 29272292, \"overdue_living\": 9022924}, {\"row_id\": \"R0016\", \"product\": \"일반상환학자금대출\", \"region\": \"경상남도\", \"loan_year\": 2020, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 133531221, \"overdue_tuition\": 2209681, \"overdue_living\": 0}, {\"row_id\": \"R0017\", \"product\": \"일반상환학자금대출\", \"region\": \"경상남도\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 87444341, \"overdue_tuition\": 1951311, \"overdue_living\": 0}, {\"row_id\": \"R0018\", \"product\": \"일반상환학자금대출\", \"region\": \"울산광역시\", \"loan_year\": 2012, \"semester\": 2, \"interest_rate\": 3.9, \"balance\": 23791695, \"overdue_tuition\": 1270541, \"overdue_living\": 137815}, {\"row_id\": \"R0019\", \"product\": \"은행대출보증\", \"region\": \"제주도\", \"loan_year\": 2006, \"semester\": 2, \"interest_rate\": 6.84, \"balance\": 808091, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0020\", \"product\": \"취업후상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2015, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 6323802711, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0021\", \"product\": \"일반상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 768096352, \"overdue_tuition\": 7351849, \"overdue_living\": 0}, {\"row_id\": \"R0022\", \"product\": \"일반상환학자금대출\", \"region\": \"대전광역시\", \"loan_year\": 2019, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 3389987272, \"overdue_tuition\": 123674069, \"overdue_living\": 69801648}, {\"row_id\": \"R0023\", \"product\": \"일반상환학자금대출\", \"region\": \"세종시\", \"loan_year\": 2016, \"semester\": 1, \"interest_rate\": 2.7, \"balance\": 131868017, \"overdue_tuition\": 2012907, \"overdue_living\": 447751}, {\"row_id\": \"R0024\", \"product\": \"취업후상환학자금대출\", \"region\": \"전라북도\", \"loan_year\": 2018, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 6259151075, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0025\", \"product\": \"취업후상환학자금대출\", \"region\": \"세종시\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 1590690724, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0026\", \"product\": \"취업후상환학자금대출\", \"region\": \"경기도\", \"loan_year\": 2013, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 48049473538, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0027\", \"product\": \"일반상환학자금대출\", \"region\": \"경상남도\", \"loan_year\": 2014, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 1898480056, \"overdue_tuition\": 104835974, \"overdue_living\": 9210454}, {\"row_id\": \"R0028\", \"product\": \"은행대출보증\", \"region\": \"경상남도\", \"loan_year\": 2007, \"semester\": 1, \"interest_rate\": 6.59, \"balance\": 12453540, \"overdue_tuition\": 561308, \"overdue_living\": 0}, {\"row_id\": \"R0029\", \"product\": \"취업후상환학자금대출\", \"region\": \"부산광역시\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 14738167088, \"overdue_tuition\": 0, \"overdue_living\": 0}, {\"row_id\": \"R0030\", \"product\": \"일반상환학자금대출\", \"region\": \"제주도\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 2406669680, \"overdue_tuition\": 39631576, \"overdue_living\": 34453615}], \"total\": 1374}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "표에서 연체 잔액이 있는 행을 확인해야 합니다. 2024 년 말 기준으로 학자금 대출을 6 개월 이상 연체한 학생 수를 구하기 위해, 연체 잔액이 0 이 아닌 행의 수를 세어야 합니다.\n\n연체 잔액이 0 이 아닌 행은 다음과 같습니다:\n- R0002: overdue_tuition=98098253, overdue_living=23960710\n- R0003: overdue_tuition=14112017, overdue_living=1240879\n- R0006: overdue_tuition=91767377, overdue_living=62752386\n- R0008: overdue_tuition=165912735, overdue_living=155074428\n- R0009: overdue_tuition=7272178, overdue_living=0\n- R0014: overdue_tuition=373848, overdue_living=0\n- R0015: overdue_tuition=29272292, overdue_living=9022924\n- R0016: overdue_tuition=2209681, overdue_living=0\n- R0017: overdue_tuition=1951311, overdue_living=0\n- R0018: overdue_tuition=1270541, overdue_living=137815\n- R0021: overdue_tuition=7351849, overdue_living=0\n- R0022: overdue_tuition=123674069, overdue_living=69801648\n- R0023: overdue_tuition=2012907, overdue_living=447751\n- R0027: overdue_tuition=104835974, overdue_living=9210454\n- R0028: overdue_tuition=561308, overdue_living=0\n- R0030: overdue_tuition=39631576, overdue_living=34453615\n\n총 16 개의 행이 연체 잔액이 있습니다. 하지만 이 데이터가 2024 년 말 기준인지는 명확하지 않습니다. 표의 row_id 는 R0001~R0030 까지 있고 총 1374 개의 행이 있다고 합니다. \n\n문서 검색 결과와 표 데이터를 종합해 보면, 연체 학생 수에 대한 구체적인 데이터는 제공되지 않았습니다. 따라서 이 질문에 답할 수 없습니다."
+  }
+}

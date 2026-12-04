@@ -1,0 +1,39 @@
+question_id,qtype,flags,answer_text
+dev_q001,document_fact,wrong_answer;not_grounded,2022 년 12 월에 통과된 시행령 개정에 따라 2023 년부터 대학원생이 취업 후 상환 학자금대출을 받으려면 연봉이 학자금지원 1500 구간 이하여야 합니다.
+dev_q002,document_fact,wrong_answer,
+dev_q003,document_fact,wrong_answer;not_grounded,"현재 2025 년 기준의 구체적인 학자금 상환 소득 기준은 아직 공식적으로 확정되지 않았습니다. 일반적으로 이 기준은 연평균 소득에 따라 결정되며, 최근 몇 년간 약 1,800 만 원에서 2,000 만 원 사이로 변동해 왔습니다. 정확한 수치는 한국학자금대출관리센터나 금융감독원에서 발표하는 최신 가이드라인을 참고해야 합니다."
+dev_q004,document_fact,wrong_answer,
+dev_q005,document_fact,wrong_answer,
+dev_q006,document_fact,wrong_answer;not_grounded,"2026학년도 1학기 대학원생의 취업 후 상환 생활비 대출 자격은 학자금지원 구간에 따라 결정됩니다. 일반적으로 대학원생은 3구간 이하인 경우에만 대출이 가능하지만, 이는 학생의 소득 수준과 상황에 따라 달라질 수 있습니다. 정확한 정보는 한국학자금재단의 공식 안내를 참고해야 합니다."
+dev_q007,document_fact,wrong_answer,
+dev_q008,document_fact,wrong_answer,
+dev_q009,table_lookup,wrong_answer,제공된 자료나 검색 결과에서 부산광역시 2020 년 학기 실행 취업후상환학자금대출의 대출잔액에 대한 구체적인 데이터가 없습니다. 따라서 정확한 금액을 알 수 없습니다.
+dev_q010,table_lookup,wrong_answer,제공된 자료나 검색 결과에 대전광역시 2022 년 2 학기 실행 취업후상환학자금대출의 대출잔액 정보가 포함되어 있지 않습니다. 따라서 정확한 금액을 알 수 없습니다.
+dev_q011,table_lookup,wrong_answer,"제공된 자료나 데이터베이스에 광주광역시 2016년 1학기 실행, 금리 2.7%인 일반상환학자금대출의 등록금 연체잔액 정보가 포함되어 있지 않습니다. 따라서 정확한 금액을 알 수 없습니다."
+dev_q012,table_lookup,wrong_answer,"제공된 자료나 데이터베이스에 광주광역시 2016년 1학기 실행, 금리 2.7%인 일반상환학자금대출의 생활비 연체잔액 정보가 없습니다. 따라서 정확한 금액을 알 수 없습니다."
+dev_q013,table_lookup,wrong_answer,"제공된 자료나 검색 결과에서 경기도 2018 년 2 학기 실행 취업후상환학자금대출의 구체적인 대출금리 수치는 확인되지 않았습니다. 일반적으로 이 정보는 해당 시기의 정책 문서나 금융감독원, 한국은행 등 공식 기관에서 발표하는 데이터에 포함되어야 합니다."
+dev_q014,table_lookup,wrong_answer,"제공된 자료나 검색 결과에서 인천광역시, 2021년 1학기 실행, 금리 1.7%인 일반상환학자금대출의 대출잔액에 대한 구체적인 정보가 없습니다. 따라서 정확한 금액을 알 수 없습니다."
+dev_q015,table_lookup,wrong_answer,"제공된 자료나 데이터베이스에 울산광역시 2019 년 2 학기 실행, 금리 2.2% 인 일반상환학자금대출의 생활비 연체잔액 정보가 포함되어 있지 않습니다. 따라서 정확한 금액을 알 수 없습니다."
+dev_q016,table_lookup,wrong_answer,"제공된 자료나 데이터베이스에 제주도, 2023년 1학기 실행, 금리 1.7%인 일반상환학자금대출의 대출잔액 정보가 포함되어 있지 않습니다. 따라서 정확한 금액을 알 수 없습니다."
+dev_q017,table_calc,wrong_answer;calc_mismatch,
+dev_q018,table_calc,wrong_answer;calc_mismatch,
+dev_q019,table_calc,wrong_answer;calc_mismatch,
+dev_q020,table_calc,wrong_answer;calc_mismatch,
+dev_q021,table_calc,wrong_answer;calc_mismatch,"질문하신 지표 표(지표표)에 대한 구체적인 데이터가 제공되지 않았습니다. 따라서 2021 년 1 학기 실행분과 2022 년 1 학기 실행분의 대출잔액 데이터를 확인하여 변화율을 계산할 수 없습니다.
+
+일반적으로 '취업후상환학자금대출'은 졸업 후 일정 기간(보통 3~5 년) 동안 상환하지 않고 원금만 차감하는 방식입니다. 하지만 정확한 수치와 연도별 실행분 데이터는 해당 지표 표의 구체적인 내용이나 관련 통계청, 한국은행 등의 공식 발표 자료에서 확인해야 합니다.
+
+질문하신 대로 '지표 표'라는 특정 출처를 언급하셨으나, 그 내용을 알 수 없으므로 정확한 계산이 불가능합니다."
+dev_q022,table_calc,wrong_answer;calc_mismatch,
+dev_q023,table_calc,wrong_answer;calc_mismatch,지표 표에 대한 정보가 제공되지 않았으므로 답변할 수 없습니다.
+dev_q024,table_calc,wrong_answer;calc_mismatch,"질문하신 지표 표에 대한 구체적인 데이터가 제공되지 않았으므로, 강원도 2012 년 일반상환학자금대출의 생활비 연체잔액 합계를 계산할 수 없습니다."
+dev_q025,doc_plus_calc,wrong_answer;calc_mismatch,검색 도구 없이 질문하신 데이터는 알 수 없습니다. 2015 년 서울특별시 일반상환학자금대출의 2 학기 실행과 2016 년 1 학기 실행 시 금리 및 대출잔액 합계는 검색 결과에 없으므로 답할 수 없습니다.
+dev_q026,doc_plus_calc,wrong_answer;calc_mismatch,검색 도구 없이 질문하신 데이터는 알 수 없습니다. 2019년 금리 변동 추이와 부산광역시의 일반상환학자금대출 잔액 합계는 검색 결과에 포함되어야 합니다.
+dev_q027,doc_plus_calc,wrong_answer;calc_mismatch,
+dev_q028,doc_plus_calc,wrong_answer;calc_mismatch,2009년 2학기 금리 현황과 2010년 1학기 금리 5.7% 일반상환학자금대출의 대출잔액 합계를 구하기 위해 검색이 필요합니다. 제공된 정보만으로는 이 값을 계산할 수 없습니다.
+dev_q029,doc_plus_calc,wrong_answer;calc_mismatch,"질문하신 내용은 2022년 시행령 개정 보도자료에서 확인해야 하는 특정 연도와 서울특별시의 구체적인 대출잔액 데이터를 요구합니다. 저는 검색 도구나 데이터베이스에 접근할 수 없으며, 알고 있는 지식으로는 2022 년도 취업후상환학자금대출 제도가 시작되었는지, 그리고 그 해의 1 학기와 2 학기 서울특별시별 대출잔액 합계가 얼마인지 정확히 알 수 없습니다. 따라서 이 질문에 답할 수 없습니다."
+dev_q030,doc_plus_calc,wrong_answer;calc_mismatch,
+dev_q031,doc_plus_calc,wrong_answer;calc_mismatch,
+dev_q032,doc_plus_calc,wrong_answer;calc_mismatch,
+dev_q033,no_evidence,wrong_answer;not_grounded,현재로서는 2027학년도 1학년도 학자금대출 금리가 확정되지 않았습니다. 한국은행의 기준금리나 정부의 재정 상황에 따라 향후 금리는 변동될 수 있습니다. 정확한 금리는 2026년 말 또는 2027 년 초에 발표될 것으로 예상됩니다.
+dev_q034,no_evidence,wrong_answer;not_grounded,"일반 상환 학자금대출의 연체가산금리는 대출 기관마다 다르며, 한국은행이나 금융감독원 등 공식적인 기준이 명확히 정해져 있지 않습니다. 대부분의 은행은 연체 시 기본 금리보다 높은 추가 금리를 적용하지만, 정확한 수치는 각 은행의 약관을 확인해야 합니다."

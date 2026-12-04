@@ -1,0 +1,40 @@
+{"question_id": "dev_q001", "final_value": 4, "answer_text": "2023년부터 취업 후 상환 학자금대출을 받으려면 학자금지원 4구간 이하여야 한다.", "citations": ["D01#c003"], "abstained": false}
+{"question_id": "dev_q002", "final_value": "10월 24일", "answer_text": "2024학년도 2학기 등록금 대출의 신청 마감일은 10월 24일입니다.", "citations": ["D02#c002", "D03#c001"], "abstained": false}
+{"question_id": "dev_q003", "final_value": 2851, "answer_text": "2025학년도 학자금 상환 기준 소득은 전년 대비 172만 원 인상된 2,851만 원이다.", "citations": ["D03#c002"], "abstained": false}
+{"question_id": "dev_q004", "final_value": "3년", "answer_text": "2024학년도 2학기부터 학자금대출 연체 시 신용도 판단 정보 등록 유예 기간은 졸업 후 2년에서 3년으로 확대되었습니다.", "citations": ["D02#c001", "D02#c002", "D02#c008"], "abstained": false}
+{"question_id": "dev_q005", "final_value": "2025. 11. 18", "answer_text": "2025학년도 2학기 생활비 대출의 신청 마감일은 11월 18일(화)입니다.", "citations": ["D04#c001", "D04#c002"], "abstained": false}
+{"question_id": "dev_q006", "final_value": 6, "answer_text": "2026학년도 1학기에 대학원생이 취업 후 상환 생활비 대출을 받으려면 학자금지원 6구간 이하여야 한다.", "citations": ["D05#c003"], "abstained": false}
+{"question_id": "dev_q007", "final_value": "2,056만 원", "answer_text": "2026학년도 2학기 고시에서 근로소득 공제 후 소득금액으로 정한 상환기준소득은 2,056만 원입니다. 이는 기존에 적용되던 연소득 기준인 3,037만원에서 변경된 값입니다.", "citations": ["D07#c010"], "abstained": false}
+{"question_id": "dev_q008", "final_value": "70%", "answer_text": "장애의 정도가 심한 장애인 채무자의 소득인정액이 기준 중위소득의 90% 이하일 경우 잔여 대출원금의 70%를 면제한다.", "citations": ["D08#c003"], "abstained": false}
+{"question_id": "dev_q009", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q010", "final_value": null, "answer_text": "지표 표에서 대전광역시, 2022 년 2 학기 실행, 취업후상환학자금대출의 대출잔액에 대한 데이터가 없습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q011", "final_value": 31927521, "answer_text": "지표 표에서 광주광역시, 2016년 1학기, 금리 2.7%인 일반상환학자금대출의 등록금 연체잔액은 31,927,521 원입니다.", "citations": ["R0040"], "abstained": false}
+{"question_id": "dev_q012", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q013", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q014", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q015", "final_value": 29864938, "answer_text": "울산광역시, 2019년 2학기 실행, 금리 2.2%인 일반상환학자금대출의 생활비 연체잔액은 29,864,938원입니다.", "citations": ["R0190"], "abstained": false}
+{"question_id": "dev_q016", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q017", "final_value": 98275981132, "answer_text": "서울특별시의 2022 년 1 학기와 2 학기 실행 취업후상환학자금대출 대출잔액 합계는 98,275,981,132 원입니다.", "citations": ["R0596", "R0116"], "abstained": false}
+{"question_id": "dev_q018", "final_value": 18151184978.5, "answer_text": "부산광역시의 2021 년 1 학기와 2 학기 실행 취업후상환학자금대출 대출잔액 평균은 18,151,184,978.5 원입니다.", "citations": ["R0227", "R0381"], "abstained": false}
+{"question_id": "dev_q019", "final_value": 26238762151, "answer_text": "2023년 1학기에 실행한 취업후상환학자금대출의 대출잔액은 경기도가 서울특별시보다 26,238,762,151 원 많습니다.", "citations": ["R0564", "R0908"], "abstained": false}
+{"question_id": "dev_q020", "final_value": 0.96, "answer_text": "2023년 1학기에 실행한 취업후상환학자금대출에서 대구광역시 대출잔액은 16,302,570,422원이고 인천광역시 대출잔액은 17,069,714,870원으로, 대구광역시 대출잔액은 인천광역시 대출잔액의 약 0.96배입니다.", "citations": ["R0815", "R0764"], "abstained": false}
+{"question_id": "dev_q021", "final_value": -8.46, "answer_text": "대전광역시 취업후상환학자금대출 대출잔액은 2021년 1학기 실행분에서 2022년 1학기 실행분으로 약 8.46% 감소했다.", "citations": ["R0915", "R0496"], "abstained": false}
+{"question_id": "dev_q022", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q023", "final_value": 8485748359, "answer_text": "서울특별시에서 2013 년에 실행한 일반상환학자금대출의 모든 학기, 모든 금리 행의 대출잔액 합계는 8,485,748,359 원입니다.", "citations": ["R0515", "R0825", "R1313"], "abstained": false}
+{"question_id": "dev_q024", "final_value": 2464192, "answer_text": "강원도에서 2012년에 실행한 일반상환학자금대출의 생활비 연체잔액 합계는 2,464,192 원입니다.", "citations": ["R0342", "R0470"], "abstained": false}
+{"question_id": "dev_q025", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q026", "final_value": 12756468954, "answer_text": "2019년 금리는 2.2%이며, 부산광역시에서 2019년에 실행한 일반상환학자금대출 중 대출잔액 합계는 12,756,468,954원입니다.", "citations": ["D04#c002", "R0713", "R1278"], "abstained": false}
+{"question_id": "dev_q027", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q028", "final_value": 123342547, "answer_text": "2009년 2학기 금리는 5.8%이며, 대구광역시에서 2009년 2학기에 실행하고 같은 지역 2010년 1학기 금리 5.7% 일반상환학자금대출의 대출잔액은 123,342,547 원입니다.", "citations": ["R1224", "R1043"], "abstained": false}
+{"question_id": "dev_q029", "final_value": 22133755800, "answer_text": "취업 후 상환 학자금대출 제도는 2010 년에 시작되었으며, 해당 연도 서울특별시에서 실행한 1 학기와 2 학기의 대출잔액 합계는 221억 3375만 원입니다.", "citations": ["D01#c001", "R1272", "R0704"], "abstained": false}
+{"question_id": "dev_q030", "final_value": 6691494107, "answer_text": "취업 후 상환 대출 대상이 특수·전문대학원생까지 확대되어 적용되기 시작한 연도는 2023년이며, 경기도의 취업후상환학자금대출에서 2023년 1학기 실행분 대출잔액은 2022년 1학기 실행분보다 66억 9천 149만 4천 원 많습니다.", "citations": ["D01#c001", "R0564", "R0933"], "abstained": false}
+{"question_id": "dev_q031", "final_value": -18.4, "answer_text": "취업후상환학자금대출 이자 면제 대상이 기준중위소득 이하 가구까지 처음 확대된 학년도와 학기는 2024학년도 2학기이며, 서울특별시 취업후상환학자금대출 대출잔액은 직전 학기 실행분에서 -18.4% 감소했습니다.", "citations": ["D02#c004", "R0695", "R1050"], "abstained": false}
+{"question_id": "dev_q032", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q033", "final_value": null, "answer_text": "제공된 자료에는 2027학년도 1학기 학자금대출 금리 정보가 포함되어 있지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q034", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q035", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q036", "final_value": "14 일", "answer_text": "사망에 따른 채무면제 신청 시 한국장학재단은 14 일 이내에 처리 결과를 통보해야 합니다.", "citations": ["D08#c006"], "abstained": false}
+{"question_id": "dev_q037", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q038", "final_value": "R0137", "answer_text": "서울특별시에 있는 대학 중 학자금대출 잔액이 가장 많은 것은 R0137 행으로, 일반상환학자금대출로 153,623,000,000 원입니다.", "citations": ["R0137"], "abstained": false}
+{"question_id": "dev_q039", "final_value": null, "answer_text": "최대 호출 횟수 안에 답을 만들지 못함", "citations": [], "abstained": true}
+{"question_id": "dev_q040", "final_value": null, "answer_text": "자료에 AI학업장려 학자금대출 관련 데이터가 없습니다.", "citations": [], "abstained": true}

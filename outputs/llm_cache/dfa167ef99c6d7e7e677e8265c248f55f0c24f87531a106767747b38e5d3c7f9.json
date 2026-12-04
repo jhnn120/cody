@@ -1,0 +1,250 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "2026학년도 2학기 안내의 금리 변동 내역에서 2015년 금리를 확인한 뒤, 서울특별시 일반상환학자금대출 중 2015년 2학기 실행과 2016년 1학기 실행의 그 금리인 행 대출잔액 합계를 지표 표에서 구하라."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_n7394k8q",
+            "function": {
+              "index": 0,
+              "name": "search_docs",
+              "arguments": {
+                "query": "2026학년도 2학기 안내 금리 변동 내역"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "search_docs",
+        "content": "{\"hits\": [{\"chunk_id\": \"D05#c001\", \"score\": 0.1954, \"text\": \"광부 | 보도자료 | \\n배포 | 2026. 1. 2.(금) 15:00 |  | 보도시점 | (인터넷) 2026. 1. 4.(일) 9:00\\n(지 면) 2026. 1. 5.(월) 조간\\n2026학년도 1학기 학자금대출 1월 5일부터 신청하세요!\\n- 학자금대출 금리는 6년 연속 1.7% 저금리 동결 - 취업 후 상환 등록금 대출은 전체 대학(원)생으로 지원대상 전면 확대 - 1월 5일(월)부터 신청‧접수 실시, 5월 20일(수)까지 신청 가능 【국정과제(89-4)】 청년 교육·복지 등 기본생활 지원 확대 관련\\n교육부(장관 최교진)와 한국장학재단(이사장 배병일)은 1월 5일(월)부터 2026학년도 1학기 학자금대출 신청·접수를 받는다.\\n2026학년도 1학기 학자금대출은 학생 본인이 한국장학재단의 누리집(www.kosaf.go.kr) 또는 이동통신 앱을 통해 신청할 수 있으며, 신청 기간은 등록금 대출과 생활비 대출(학기당 200만 원, 연간 400만 원) 모두 5월 20일(수)까지이다. 학자금대출 신청 시에는 심사 기간(약 8주)을 고려해 미리 신청해야 등록금 납부 기간 등 필요한 때에 적절하게 이용할 수 있다.\"}, {\"chunk_id\": \"D06#c001\", \"score\": 0.1923, \"text\": \"광부 | 보도자료 | \\n배포 | 2026. 6. 30.(화) 08:00 |  | 보도시점 | (인터넷)2026. 6. 30.(화)12:00\\n(지 면)2026. 7. 1.(수) 조간\\n2026학년도 2학기 학자금대출 7월 1일부터 신청하세요!\\n- 7월 1일(수)부터 신청‧접수 실시, 등록금‧생활비 대출 모두 11월 17일(화)까지 신청 가능 취업 후 상환 학자금대출 이자면제 대상 학자금지원 6구간까지 확대 - 【국정과제(89-4)】 청년 교육·복지 등 기본생활 지원 확대 관련\\n교육부(장관 최교진)와 한국장학재단(이사장 박창달)은 7월 1일(수)부터 2026학년도 2학기 학자금대출 신청을 받는다.\\n학자금대출은 학생 본인이 한국장학재단의 누리집(www.kosaf.go.kr) 또는 이동통신 앱을 통해 신청할 수 있으며, 신청기간은 등록금대출과 생활비대출 모두 11월 17일(화)까지이다.\\n교육부는 경제적으로 취약한 청년들의 학자금 마련 및 상환 부담을 낮추기 위해 2026학년도 2학기에도 학자금 대출금리를 1.7%*로 동결한다. 이는 고물가와 경제 불확실성 등 어려운 민생경제 여건 속에서 청년들의 주거·생활비 부담을 고려한 조치이다.\\n* 학자금대출 금리 : (’09년) 5.8% → (’15년) 2.7% → (’19년) 2.2% → (’20년) 1.85%→ (’21년) 1.7%\"}, {\"chunk_id\": \"D05#c004\", \"score\": 0.1902, \"text\": \"’25-2학기 | ’26-1학기~ | ’25-2학기 | ’26-1학기~\\n등록금(전면확대) | 9구간 이하 | 10구간 이하 | 4구간 이하 | 10구간 이하\\n생활비(선별개선) | 8구간 이하* | 8구간 이하* | 4구간 이하 | 6구간 이하\\n* 9구간 중 긴급생계곤란자 지원 유지(긴급생계곤란자 유형 변동 없음)\\n최교진 교육부 장관은 “이번에 반영된 대출금리 유지와 취업 후 상환 학자금대출 신청 대상 확대 조치는 청년들이 학업에 집중할 수 있도록 지원하고, 사회 진입 초기의 경제적 부담을 완화하는 데 기여할 것이라고 기대된다.”라며, “대출을 희망하는 학생들은 신청 기간 내에 꼭 신청해 혜택을 받기 바라며, 앞으로도 청년들이 도움이 된다고 체감할 수 있는 학자금 지원 방안 마련을 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1. 2026학년도 1학기 학자금대출 신청 홍보 포스터2. 학자금대출 제도 비교 (2026학년도 1학기 기준)\\n붙임 1 |  | 2026학년도 1학기 학자금대출 신청 홍보 포스터\\n붙임 2 |  | 학자금대출 제도 비교 ※ ’26학년도 1학기 기준\\n구분 |  | 취업 후 상환 학자금대출 | 일반 상환 학자금대출\"}, {\"chunk_id\": \"D06#c004\", \"score\": 0.1748, \"text\": \"※ 국정과제(99-3) 인공지능(AI), 소프트웨어(SW)분야 교육자금 대출 제도 도입\\n* 사전신청(’26.5.22.~6.22.) : 국가장학금, 취업 후·일반 상환 학자금대출과 함께 통합 신청\\n** 본 신청(’26.7.1.~11.17.) : ’26학년도 2학기 학자금대출 신청 및 대출 실행(~11.18.) 가능\\n최교진 교육부 장관은 “청년들이 등록금과 생활비 부담을 덜고 학업에 전념할 수 있도록 저금리 학자금대출 기조를 유지해 나갈 것이다.”라고 말하며, “앞으로도 청년들의 안정적인 학업 수행과 사회 진출을 든든하게 뒷받침하기 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1. 학자금대출 제도 비교 (2026학년도 2학기 기준)2. 2026학년도 2학기 학자금대출 포스터\\n붙임 1 |  | 학자금대출 제도 비교 ※ ’26학년도 2학기 기준\\n구분 |  | 취업 후 상환 학자금대출 | 일반 상환 학자금대출\\n신청 대상 | 대상 |  | ㆍ교육부 또는 재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생(학점인정 교육기관, 외국대학 제외) | ㆍ국내 고등교육기관 학부생, 전문기술석사 및 대학원생, 학점인정 교육기관 학습자 (외국대학 제외)\\n연령 |  | 학부 | ㆍ만 35세 이하 (선취업 후진학자 등은 만 45세까지) | 공통 | ㆍ만 55세 이하 (만 55세 이전 입학자는 만 59세까지)\\n대학원 | ㆍ만 40세 이하\"}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_yczw23wl",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "일반상환학자금대출",
+                  "region": "서울특별시"
+                },
+                "columns": [
+                  "row_id",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0054\", \"loan_year\": 2017, \"semester\": 2, \"interest_rate\": 2.25, \"balance\": 20343922203}, {\"row_id\": \"R0057\", \"loan_year\": 2012, \"semester\": 2, \"interest_rate\": 3.9, \"balance\": 794623532}, {\"row_id\": \"R0103\", \"loan_year\": 2016, \"semester\": 2, \"interest_rate\": 2.5, \"balance\": 14742144820}, {\"row_id\": \"R0109\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 63533196226}, {\"row_id\": \"R0117\", \"loan_year\": 2015, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 19698536139}, {\"row_id\": \"R0137\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 153623000000}, {\"row_id\": \"R0153\", \"loan_year\": 2011, \"semester\": 2, \"interest_rate\": 4.9, \"balance\": 804303152}, {\"row_id\": \"R0223\", \"loan_year\": 2010, \"semester\": 2, \"interest_rate\": 5.2, \"balance\": 524911980}, {\"row_id\": \"R0250\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 9564437563}, {\"row_id\": \"R0251\", \"loan_year\": 2019, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 41854584567}, {\"row_id\": \"R0292\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 117599000000}, {\"row_id\": \"R0323\", \"loan_year\": 2017, \"semester\": 1, \"interest_rate\": 2.5, \"balance\": 18185547802}, {\"row_id\": \"R0344\", \"loan_year\": 2015, \"semester\": 2, \"interest_rate\": 2.7, \"balance\": 10449387239}, {\"row_id\": \"R0399\", \"loan_year\": 2019, \"semester\": 1, \"interest_rate\": 2.2, \"balance\": 39413268635}, {\"row_id\": \"R0499\", \"loan_year\": 2023, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 119298000000}, {\"row_id\": \"R0515\", \"loan_year\": 2013, \"semester\": 3, \"interest_rate\": 2.9, \"balance\": 3080990}, {\"row_id\": \"R0537\", \"loan_year\": 2012, \"semester\": 1, \"interest_rate\": 3.9, \"balance\": 770700641}, {\"row_id\": \"R0589\", \"loan_year\": 2021, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 66587061847}, {\"row_id\": \"R0613\", \"loan_year\": 2024, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 150100000000}, {\"row_id\": \"R0626\", \"loan_year\": 2011, \"semester\": 1, \"interest_rate\": 4.9, \"balance\": 573581330}, {\"row_id\": \"R0676\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 83819656672}, {\"row_id\": \"R0809\", \"loan_year\": 2018, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 31640858589}, {\"row_id\": \"R0825\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 3977449246}, {\"row_id\": \"R0838\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 1254540455}, {\"row_id\": \"R0912\", \"loan_year\": 2016, \"semester\": 1, \"interest_rate\": 2.7, \"balance\": 13169586895}, {\"row_id\": \"R0975\", \"loan_year\": 2014, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 16058318049}, {\"row_id\": \"R0976\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 673219579}, {\"row_id\": \"R0980\", \"loan_year\": 2025, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 176526000000}, {\"row_id\": \"R0988\", \"loan_year\": 2020, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 1125147077}, {\"row_id\": \"R0989\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 654261094}], \"total\": 42}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_j54xcd93",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "일반상환학자금대출",
+                  "region": "서울특별시"
+                },
+                "columns": [
+                  "row_id",
+                  "loan_year",
+                  "semester",
+                  "interest_rate",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0054\", \"loan_year\": 2017, \"semester\": 2, \"interest_rate\": 2.25, \"balance\": 20343922203}, {\"row_id\": \"R0057\", \"loan_year\": 2012, \"semester\": 2, \"interest_rate\": 3.9, \"balance\": 794623532}, {\"row_id\": \"R0103\", \"loan_year\": 2016, \"semester\": 2, \"interest_rate\": 2.5, \"balance\": 14742144820}, {\"row_id\": \"R0109\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 63533196226}, {\"row_id\": \"R0117\", \"loan_year\": 2015, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 19698536139}, {\"row_id\": \"R0137\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 153623000000}, {\"row_id\": \"R0153\", \"loan_year\": 2011, \"semester\": 2, \"interest_rate\": 4.9, \"balance\": 804303152}, {\"row_id\": \"R0223\", \"loan_year\": 2010, \"semester\": 2, \"interest_rate\": 5.2, \"balance\": 524911980}, {\"row_id\": \"R0250\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 9564437563}, {\"row_id\": \"R0251\", \"loan_year\": 2019, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 41854584567}, {\"row_id\": \"R0292\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 117599000000}, {\"row_id\": \"R0323\", \"loan_year\": 2017, \"semester\": 1, \"interest_rate\": 2.5, \"balance\": 18185547802}, {\"row_id\": \"R0344\", \"loan_year\": 2015, \"semester\": 2, \"interest_rate\": 2.7, \"balance\": 10449387239}, {\"row_id\": \"R0399\", \"loan_year\": 2019, \"semester\": 1, \"interest_rate\": 2.2, \"balance\": 39413268635}, {\"row_id\": \"R0499\", \"loan_year\": 2023, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 119298000000}, {\"row_id\": \"R0515\", \"loan_year\": 2013, \"semester\": 3, \"interest_rate\": 2.9, \"balance\": 3080990}, {\"row_id\": \"R0537\", \"loan_year\": 2012, \"semester\": 1, \"interest_rate\": 3.9, \"balance\": 770700641}, {\"row_id\": \"R0589\", \"loan_year\": 2021, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 66587061847}, {\"row_id\": \"R0613\", \"loan_year\": 2024, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 150100000000}, {\"row_id\": \"R0626\", \"loan_year\": 2011, \"semester\": 1, \"interest_rate\": 4.9, \"balance\": 573581330}, {\"row_id\": \"R0676\", \"loan_year\": 2022, \"semester\": 2, \"interest_rate\": 1.7, \"balance\": 83819656672}, {\"row_id\": \"R0809\", \"loan_year\": 2018, \"semester\": 2, \"interest_rate\": 2.2, \"balance\": 31640858589}, {\"row_id\": \"R0825\", \"loan_year\": 2013, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 3977449246}, {\"row_id\": \"R0838\", \"loan_year\": 2023, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 1254540455}, {\"row_id\": \"R0912\", \"loan_year\": 2016, \"semester\": 1, \"interest_rate\": 2.7, \"balance\": 13169586895}, {\"row_id\": \"R0975\", \"loan_year\": 2014, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 16058318049}, {\"row_id\": \"R0976\", \"loan_year\": 2024, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 673219579}, {\"row_id\": \"R0980\", \"loan_year\": 2025, \"semester\": 1, \"interest_rate\": 1.7, \"balance\": 176526000000}, {\"row_id\": \"R0988\", \"loan_year\": 2020, \"semester\": 2, \"interest_rate\": 2.9, \"balance\": 1125147077}, {\"row_id\": \"R0989\", \"loan_year\": 2021, \"semester\": 1, \"interest_rate\": 2.9, \"balance\": 654261094}], \"total\": 42}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_6ijqliqe",
+        "function": {
+          "index": 0,
+          "name": "query_table",
+          "arguments": {
+            "filters": {
+              "loan_year": 2015,
+              "product": "일반상환학자금대출",
+              "region": "서울특별시",
+              "semester": 2
+            },
+            "columns": [
+              "row_id",
+              "balance"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

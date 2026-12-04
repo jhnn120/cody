@@ -1,0 +1,275 @@
+{
+  "model": "qwen3.5:4b@d8b0f5e9760c",
+  "request": {
+    "model": "qwen3.5:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "당신은 학자금대출 정책 자료로 질문에 답하는 도우미다.\n\n도구:\n- search_docs: 정책 문서 검색\n- query_table: 지표 표 조회\n- calculate: 계산\n- answer: 최종 답 제출\n\n지표 표의 열:\n- row_id: 행 ID\n- product: 대출 상품 이름\n- region: 실거주지 시도(원본 표기)\n- loan_year: 대출을 실행한 연도 (단위 년)\n- semester: 대출을 실행한 학기 (단위 학기)\n- interest_rate: 대출 금리(연). 합계를 내지 않는다 (단위 %)\n- balance: 2025년 12월 기준 대출 잔액. 대출 지원액이 아니다 (단위 원)\n- overdue_tuition: 2025년 12월 기준 등록금 대출 연체잔액 (단위 원)\n- overdue_living: 2025년 12월 기준 생활비 대출 연체잔액 (단위 원)\n\nproduct 값: 은행대출보증, 일반상환학자금대출, 취업후상환학자금대출\nregion 값: 강원도, 경기도, 경상남도, 경상북도, 광주광역시, 기타, 대구광역시, 대전광역시, 부산광역시, 서울특별시, 세종시, 울산광역시, 인천광역시, 전라남도, 전라북도, 제주도, 충청남도, 충청북도\n\n규칙:\n1. 한 번에 도구 하나를 호출한다.\n2. 문서 내용은 search_docs, 표의 수치는 query_table로 확인한다.\n3. 계산이 필요하면 직접 계산하지 말고 calculate를 호출한다.\n4. 도구 결과에 있는 내용만으로 답한다. citations에는 실제로 근거로 쓴 chunk_id나 row_id를 넣는다.\n5. 자료에서 근거를 찾지 못하면 answer에서 abstained를 true로 한다.\n6. 반드시 answer를 호출해 끝낸다.\n"
+      },
+      {
+        "role": "user",
+        "content": "2025년에 실행된 일반 상환 학자금대출의 남녀별 대출잔액은 각각 몇 원인가?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_p5pqvpts",
+            "function": {
+              "index": 0,
+              "name": "search_docs",
+              "arguments": {
+                "query": "2025 년 일반 상환 학자금대출男女별 대출잔액"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "search_docs",
+        "content": "{\"hits\": [{\"chunk_id\": \"D03#c001\", \"score\": 0.235, \"text\": \"광부 | 보도자료 | \\n배포 | 2024. 12. 31.(화) 08:30 |  | 보도시점 | (인터넷)2025. 1. 1.(수)12:00\\n(지 면)2025. 1. 2.(목)조간\\n2025학년도 1학기 학자금 대출 1월 3일부터 신청하세요!\\n- 2025학년도 학자금 대출은 1.7% 저금리로 지속 유지 - 등록금 대출은 4월 24일(목)까지, 생활비 대출은 5월 20일(화)까지 신청\\n교육부(부총리 겸 교육부 장관 이주호)와 한국장학재단(이사장 배병일)은 1월 3일(금)부터 2025학년도 1학기 학자금 대출 신청·접수를 받는다.\\n학생 본인이 한국장학재단 누리집(www.kosaf.go.kr) 또는 모바일 앱을 통해 2025학년도 1학기 등록금 대출은 4월 24일(목)까지, 생활비 대출(학기당 200만원, 연간 400만 원)은 5월 20일(화)까지 신청하면 된다.\\n교육부는 대학생들의 학자금을 지원하기 위해 2012년부터 학자금 대출(일반상환 학자금 대출, 취업 후 상환 학자금 대출)을 지원하고 있다. 내년에도 고물가·고금리로 인한 대학생들의 학자금 부담을 낮추기 위해 2025학년도 1학기 학자금 대출 금리를 2024학년도와 동일한 1.7%로 지속 유지한다.\\n< 학자금 대출 금리 주요 변동 추이 >\\n2009년 | 2012년 | 2015년 | 2019년 | 2020년 | 2021년~2024년\"}, {\"chunk_id\": \"D03#c002\", \"score\": 0.2218, \"text\": \"< 학자금 대출 금리 주요 변동 추이 >\\n2009년 | 2012년 | 2015년 | 2019년 | 2020년 | 2021년~2024년\\n5.8% | 3.9% | 2.7% | 2.2% | 1.85% | 1.7%\\n일반상환 학자금 대출은 대학(원)생에게 학자금(등록금과 생활비)을 지원하고 대출기간 동안 원리금을 분할하여 상환하도록 하는 제도로, 55세 이하인 대학생은 학자금 지원 구간에 상관없이 신청할 수 있다.\\n취업 후 상환 학자금 대출은 일정한 학자금 지원 구간 이내(등록금 대출의 경우 9구간 이하 등)의 대학(원)생에게 학자금(등록금과 생활비)을 대출해 주고 취업 후 학자금 상환 기준 소득 이상이 발생한 후부터 학자금 대출 원리금을 갚도록 하는 제도이다. 2025학년도 학자금 상환 기준 소득은 전년 대비 172만 원(6.42%) 인상*한 2,851만 원으로, 저소득 사회초년생의 취업 후 학자금 상환 부담이 낮아질 것으로 예상된다.\\n*「국민기초생활 보장법」상, 4인 가구 기준 중위소득이 인상(2024년, 6,876만원 → 2025년, 7,317만 원(6.42%↑))된 것에 따른 것\\n< 학자금 대출 제도 비교 >\\n구분 | 일반 상환 학자금대출 | 취업 후 상환 학자금대출(ICL)\"}, {\"chunk_id\": \"D04#c001\", \"score\": 0.2066, \"text\": \"광부 | 보도자료 | \\n배포 | 2025. 7. 1.(화) 08:30 |  | 보도시점 | (인터넷) 2025. 7. 1.(화)12:00\\n(지 면) 2025. 7. 2.(수) 조간\\n2025학년도 2학기 학자금 대출 7월 2일부터 신청하세요!\\n- 학자금 대출 금리는 5년 연속 1.7% 저금리 동결! - 등록금 대출은 10월 23일(목)까지, 생활비 대출은 11월 18일(화)까지 평일 및 휴일(공휴일 포함) 신청 가능\\n교육부(국무총리 직무대행 부총리 겸 교육부 장관 이주호)와 한국장학재단(이사장 배병일)은 7월 2일(수)부터 2025학년도 2학기 학자금 대출 신청·접수를 받는다.\\n2025학년도 2학기 학자금 대출은 학생 본인이 한국장학재단의 누리집(www.kosaf.go.kr) 또는 이동통신 앱을 통해 신청할 수 있으며, 신청기간은 등록금 대출은 10월 23일(목)까지, 생활비 대출(학기당 200만원, 연간 400만원)은 11월 18일(화)까지이다.\\n교육부는 경제적으로 취약한 청년들의 학자금 마련 및 상환 부담을 낮추기 위해 2025학년도 2학기에도 학자금 대출금리를 1.7%로 동결한다. 이는 ｢취업 후 학자금 상환 특별법｣ 개정으로 낮아진 학자금 대출금리 상한*과 청년들의 어려운 경제 상황을 고려한 것이다.\"}, {\"chunk_id\": \"D04#c003\", \"score\": 0.1861, \"text\": \"5.8% | 3.9% | 2.7% | 2.2% | 1.85% | 1.7%\\n또한, 대출자의 신청 편의성을 강화하고자 2025년 2학기부터는 주말이나 공휴일에도 학자금 대출 신청이 가능해진다. 신청기간 중 요일에 관계없이 평일 및 주말(공휴일 포함) 모두 9시부터 24시(단, 마감일은 18시까지)까지 학자금대출 신청이 가능하다.\\n대출 금액은 등록금은 1학기와 동일하게 소요액 전액(단, 일반 상환 학자금대출은 개인 총 한도 있음), 생활비는 200만 원까지 가능하며, 취업 후 상환 학자금 대출자 대상으로 이자면제(대상: 기초·차상위·다자녀 및 학자금 지원 5구간 이하)도 지원한다.\\n아울러, 학자금 대출 신청 시에는 심사기간(약 8주)을 고려해 미리 신청해야 등록금 납부기간 등 필요한 때에 적절하게 이용할 수 있다.\\n최은희 인재정책실장은 “대출금리 유지를 통해 고금리·고물가로 어려움을 겪고 있는 청년들의 안정적인 학업 수행과 자립을 도울 수 있을 것으로 기대된다.”라고 말하며, “대출을 희망하는 학생들은 신청기간 내에 꼭 신청해 혜택을 받기 바라며, 앞으로도 청년들이 체감할 수 있는 학자금 지원을 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1. 2025학년도 학자금 대출 신청 홍보 포스터\\n2. 학자금 대출 제도 비교 (2025학년도 2학기 기준)\\n붙임 1 |  | 2025학년도 2학기 학자금대출 신청 홍보 포스터\"}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_krw0fexe",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "product": "일반상환학자금대출"
+                },
+                "columns": [
+                  "row_id",
+                  "region",
+                  "loan_year",
+                  "semester",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0002\", \"region\": \"부산광역시\", \"loan_year\": 2016, \"semester\": 1, \"balance\": 2193934950}, {\"row_id\": \"R0003\", \"region\": \"대전광역시\", \"loan_year\": 2010, \"semester\": 2, \"balance\": 72410914}, {\"row_id\": \"R0005\", \"region\": \"전라북도\", \"loan_year\": 2013, \"semester\": 1, \"balance\": 411147383}, {\"row_id\": \"R0006\", \"region\": \"강원도\", \"loan_year\": 2023, \"semester\": 2, \"balance\": 5720058077}, {\"row_id\": \"R0008\", \"region\": \"대구광역시\", \"loan_year\": 2023, \"semester\": 1, \"balance\": 12757962230}, {\"row_id\": \"R0015\", \"region\": \"울산광역시\", \"loan_year\": 2017, \"semester\": 2, \"balance\": 718012313}, {\"row_id\": \"R0016\", \"region\": \"경상남도\", \"loan_year\": 2020, \"semester\": 2, \"balance\": 133531221}, {\"row_id\": \"R0017\", \"region\": \"경상남도\", \"loan_year\": 2021, \"semester\": 1, \"balance\": 87444341}, {\"row_id\": \"R0018\", \"region\": \"울산광역시\", \"loan_year\": 2012, \"semester\": 2, \"balance\": 23791695}, {\"row_id\": \"R0021\", \"region\": \"대전광역시\", \"loan_year\": 2022, \"semester\": 2, \"balance\": 768096352}, {\"row_id\": \"R0022\", \"region\": \"대전광역시\", \"loan_year\": 2019, \"semester\": 2, \"balance\": 3389987272}, {\"row_id\": \"R0023\", \"region\": \"세종시\", \"loan_year\": 2016, \"semester\": 1, \"balance\": 131868017}, {\"row_id\": \"R0027\", \"region\": \"경상남도\", \"loan_year\": 2014, \"semester\": 2, \"balance\": 1898480056}, {\"row_id\": \"R0030\", \"region\": \"제주도\", \"loan_year\": 2023, \"semester\": 1, \"balance\": 2406669680}, {\"row_id\": \"R0031\", \"region\": \"경상남도\", \"loan_year\": 2025, \"semester\": 1, \"balance\": 17438780272}, {\"row_id\": \"R0033\", \"region\": \"전라남도\", \"loan_year\": 2016, \"semester\": 1, \"balance\": 599742694}, {\"row_id\": \"R0035\", \"region\": \"전라북도\", \"loan_year\": 2023, \"semester\": 1, \"balance\": 117965957}, {\"row_id\": \"R0036\", \"region\": \"경상남도\", \"loan_year\": 2024, \"semester\": 2, \"balance\": 109772191}, {\"row_id\": \"R0039\", \"region\": \"대구광역시\", \"loan_year\": 2017, \"semester\": 1, \"balance\": 2437160658}, {\"row_id\": \"R0040\", \"region\": \"광주광역시\", \"loan_year\": 2016, \"semester\": 1, \"balance\": 1593833667}, {\"row_id\": \"R0045\", \"region\": \"인천광역시\", \"loan_year\": 2019, \"semester\": 2, \"balance\": 6853564326}, {\"row_id\": \"R0046\", \"region\": \"인천광역시\", \"loan_year\": 2022, \"semester\": 2, \"balance\": 2376523779}, {\"row_id\": \"R0047\", \"region\": \"충청남도\", \"loan_year\": 2024, \"semester\": 2, \"balance\": 11850637515}, {\"row_id\": \"R0048\", \"region\": \"충청남도\", \"loan_year\": 2021, \"semester\": 1, \"balance\": 4321964001}, {\"row_id\": \"R0049\", \"region\": \"제주도\", \"loan_year\": 2015, \"semester\": 2, \"balance\": 254510108}, {\"row_id\": \"R0050\", \"region\": \"충청북도\", \"loan_year\": 2011, \"semester\": 2, \"balance\": 68142891}, {\"row_id\": \"R0051\", \"region\": \"충청남도\", \"loan_year\": 2016, \"semester\": 2, \"balance\": 963567609}, {\"row_id\": \"R0054\", \"region\": \"서울특별시\", \"loan_year\": 2017, \"semester\": 2, \"balance\": 20343922203}, {\"row_id\": \"R0056\", \"region\": \"충청남도\", \"loan_year\": 2015, \"semester\": 1, \"balance\": 1731342826}, {\"row_id\": \"R0057\", \"region\": \"서울특별시\", \"loan_year\": 2012, \"semester\": 2, \"balance\": 794623532}], \"total\": 697}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_t4obyo2j",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2025,
+                  "product": "일반상환학자금대출"
+                },
+                "columns": [
+                  "row_id",
+                  "region",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0031\", \"region\": \"경상남도\", \"balance\": 17438780272}, {\"row_id\": \"R0097\", \"region\": \"광주광역시\", \"balance\": 10741188987}, {\"row_id\": \"R0104\", \"region\": \"전라남도\", \"balance\": 7509054931}, {\"row_id\": \"R0127\", \"region\": \"세종시\", \"balance\": 5022559390}, {\"row_id\": \"R0149\", \"region\": \"경기도\", \"balance\": 157055000000}, {\"row_id\": \"R0164\", \"region\": \"부산광역시\", \"balance\": 24836587243}, {\"row_id\": \"R0265\", \"region\": \"전라북도\", \"balance\": 11775546190}, {\"row_id\": \"R0412\", \"region\": \"전라북도\", \"balance\": 10900646105}, {\"row_id\": \"R0579\", \"region\": \"경상남도\", \"balance\": 15667719507}, {\"row_id\": \"R0585\", \"region\": \"전라남도\", \"balance\": 6661815083}, {\"row_id\": \"R0604\", \"region\": \"세종시\", \"balance\": 4697744081}, {\"row_id\": \"R0625\", \"region\": \"경기도\", \"balance\": 167049000000}, {\"row_id\": \"R0638\", \"region\": \"부산광역시\", \"balance\": 22662336819}, {\"row_id\": \"R0669\", \"region\": \"광주광역시\", \"balance\": 10256749278}, {\"row_id\": \"R0675\", \"region\": \"제주도\", \"balance\": 4224428225}, {\"row_id\": \"R0727\", \"region\": \"강원도\", \"balance\": 9789037436}, {\"row_id\": \"R0733\", \"region\": \"대구광역시\", \"balance\": 19905612923}, {\"row_id\": \"R0754\", \"region\": \"경상북도\", \"balance\": 13881352205}, {\"row_id\": \"R0791\", \"region\": \"인천광역시\", \"balance\": 29767131992}, {\"row_id\": \"R0839\", \"region\": \"대전광역시\", \"balance\": 14704752670}, {\"row_id\": \"R0865\", \"region\": \"충청북도\", \"balance\": 10260780020}, {\"row_id\": \"R0889\", \"region\": \"충청남도\", \"balance\": 15161188281}, {\"row_id\": \"R0980\", \"region\": \"서울특별시\", \"balance\": 176526000000}, {\"row_id\": \"R1021\", \"region\": \"울산광역시\", \"balance\": 5806728823}, {\"row_id\": \"R1089\", \"region\": \"충청북도\", \"balance\": 9761182852}, {\"row_id\": \"R1110\", \"region\": \"충청남도\", \"balance\": 13706536293}, {\"row_id\": \"R1136\", \"region\": \"울산광역시\", \"balance\": 5392118161}, {\"row_id\": \"R1193\", \"region\": \"서울특별시\", \"balance\": 176405000000}, {\"row_id\": \"R1227\", \"region\": \"경상북도\", \"balance\": 15133457971}, {\"row_id\": \"R1250\", \"region\": \"제주도\", \"balance\": 3733274357}], \"total\": 34}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_4xhmag9j",
+            "function": {
+              "index": 0,
+              "name": "query_table",
+              "arguments": {
+                "filters": {
+                  "loan_year": 2025,
+                  "product": "취업후상환학자금대출"
+                },
+                "columns": [
+                  "row_id",
+                  "region",
+                  "balance"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "query_table",
+        "content": "{\"rows\": [{\"row_id\": \"R0034\", \"region\": \"대전광역시\", \"balance\": 12639239362}, {\"row_id\": \"R0052\", \"region\": \"인천광역시\", \"balance\": 21558866721}, {\"row_id\": \"R0086\", \"region\": \"경상북도\", \"balance\": 19253575389}, {\"row_id\": \"R0113\", \"region\": \"제주도\", \"balance\": 3337318492}, {\"row_id\": \"R0160\", \"region\": \"대구광역시\", \"balance\": 19732891203}, {\"row_id\": \"R0162\", \"region\": \"강원도\", \"balance\": 11200274908}, {\"row_id\": \"R0184\", \"region\": \"울산광역시\", \"balance\": 4876896997}, {\"row_id\": \"R0231\", \"region\": \"서울특별시\", \"balance\": 68339501671}, {\"row_id\": \"R0320\", \"region\": \"충청북도\", \"balance\": 9285534726}, {\"row_id\": \"R0343\", \"region\": \"충청남도\", \"balance\": 14052569475}, {\"row_id\": \"R0382\", \"region\": \"서울특별시\", \"balance\": 79136341231}, {\"row_id\": \"R0430\", \"region\": \"울산광역시\", \"balance\": 5650435168}, {\"row_id\": \"R0452\", \"region\": \"충청북도\", \"balance\": 10695481081}, {\"row_id\": \"R0471\", \"region\": \"충청남도\", \"balance\": 15993956589}, {\"row_id\": \"R0535\", \"region\": \"인천광역시\", \"balance\": 24745099951}, {\"row_id\": \"R0580\", \"region\": \"대전광역시\", \"balance\": 14570689229}, {\"row_id\": \"R0594\", \"region\": \"제주도\", \"balance\": 3756073217}, {\"row_id\": \"R0634\", \"region\": \"대구광역시\", \"balance\": 22231632267}, {\"row_id\": \"R0635\", \"region\": \"강원도\", \"balance\": 9480643307}, {\"row_id\": \"R0654\", \"region\": \"경상북도\", \"balance\": 16795570522}, {\"row_id\": \"R0687\", \"region\": \"전라남도\", \"balance\": 8545119398}, {\"row_id\": \"R0705\", \"region\": \"세종시\", \"balance\": 2408515606}, {\"row_id\": \"R0718\", \"region\": \"경기도\", \"balance\": 114714000000}, {\"row_id\": \"R0722\", \"region\": \"부산광역시\", \"balance\": 26926374534}, {\"row_id\": \"R0774\", \"region\": \"광주광역시\", \"balance\": 10778487740}, {\"row_id\": \"R0846\", \"region\": \"경상남도\", \"balance\": 18697624291}, {\"row_id\": \"R0986\", \"region\": \"전라북도\", \"balance\": 11958520190}, {\"row_id\": \"R1199\", \"region\": \"전라북도\", \"balance\": 14068795137}, {\"row_id\": \"R1245\", \"region\": \"광주광역시\", \"balance\": 12191567594}, {\"row_id\": \"R1259\", \"region\": \"전라남도\", \"balance\": 9919161578}], \"total\": 34}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_docs",
+          "description": "정책 문서에서 질문과 관련된 부분을 찾는다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "검색어"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "query_table",
+          "description": "지표 표에서 조건에 맞는 행을 조회한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "object",
+                "description": "{열 이름: 값} 형식의 조건"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "가져올 열 이름"
+              }
+            },
+            "required": [
+              "filters",
+              "columns"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate",
+          "description": "계산한다. diff=첫째-둘째, ratio=첫째/둘째, pct_change=(둘째-첫째)/첫째*100.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sum",
+                  "mean",
+                  "diff",
+                  "ratio",
+                  "pct_change"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "values"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "answer",
+          "description": "최종 답을 제출한다.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "final_value": {
+                "type": "string",
+                "description": "답의 핵심 값만. 단위와 쉼표 없이. 답할 수 없으면 빈 문자열"
+              },
+              "answer_text": {
+                "type": "string",
+                "description": "한두 문장 설명"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "근거로 쓴 chunk_id 또는 row_id"
+              },
+              "abstained": {
+                "type": "boolean",
+                "description": "자료에 근거가 없어 답하지 않으면 true"
+              }
+            },
+            "required": [
+              "final_value",
+              "answer_text",
+              "citations",
+              "abstained"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "top_k": 1,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_zm8w5nj7",
+        "function": {
+          "index": 0,
+          "name": "query_table",
+          "arguments": {
+            "filters": {
+              "loan_year": 2025,
+              "product": "일반상환학자금대출"
+            },
+            "columns": [
+              "row_id",
+              "region",
+              "balance"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
