@@ -31,3 +31,13 @@ python -m kb_build.validate --config configs/kb.yaml --input data/kb/invalid_cas
 - HWPX에는 고정된 쪽 번호가 없어 문서 하나를 한 쪽(`Dxx#p001`)으로 본다.
 - 오류 데이터 검증 결과는 `outputs/kb_validate_invalid.log`에 저장한다 (종료 코드 1이 정상).
 - 검색 방법: 글자 n-gram TF-IDF
+
+## 에이전트
+Ollama(https://ollama.com/download)를 설치하고 모델을 받는다. API 키는 필요 없다.
+```
+ollama pull qwen3.5:4b
+python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dry_run.jsonl --output outputs/dry_run
+python -m agent.trace_view --trace outputs/dry_run/traces/dry_run_q001.jsonl
+```
+- `--replay`: 저장된 응답(`outputs/llm_cache/`)만으로 실행. `--mode baseline`: 검색·도구 없이 실행.
+- 에이전트의 답은 과제용 실험 결과이며 실제 정책 안내가 아니다. 대출 조건은 한국장학재단에서 확인한다.

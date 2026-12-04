@@ -1,0 +1,30 @@
+kb_dir: data/kb
+
+model:
+  name: "qwen3.5:4b"
+  base_url: "http://localhost:11434"   # 내 PC의 Ollama (API 키 없음)
+  think: false
+  timeout_sec: 900
+  options:            # 같은 입력에 같은 답이 나오도록 고정
+    temperature: 0
+    seed: 42
+    top_k: 1
+    num_ctx: 8192
+    num_predict: 700
+
+search:
+  k: 4
+
+table:
+  max_rows: 30
+
+max_steps: 6            # 질문 하나의 모델 호출 상한
+baseline_max_steps: 2
+
+prompts:
+  agent:
+    file: prompts/agent_v1.txt
+    version: agent-v1
+  baseline:
+    file: prompts/baseline_v1.txt
+    version: baseline-v1
