@@ -1,4 +1,5 @@
-﻿fix_id,changed_at,root_cause,change,basis_questions,code_commit
+fix_id,changed_at,root_cause,change,basis_questions,code_commit
 F1,2026-12-04T07:51:06Z,도구 정의,학기·연도 값 형식을 도구 설명에 명시하고 단위가 붙은 값을 숫자로 변환,dev_q009;dev_q010;dev_q012;dev_q013;dev_q014;dev_q016;dev_q027,f57ff92cfaf8c86269d89564f5b0ae114e437c6b
 F2,2026-12-04T07:51:06Z,도구 정의,30행에서 잘리면 조건 추가를 안내하고 도구 설명에 30행 제한 명시,dev_q022;dev_q025;dev_q032,f57ff92cfaf8c86269d89564f5b0ae114e437c6b
 F3,2026-12-04T07:51:06Z,프롬프트,agent_v2에 final_value 값만 적기와 질문의 답 형식 따르기 규칙 추가,dev_q004;dev_q005;dev_q007;dev_q008,f57ff92cfaf8c86269d89564f5b0ae114e437c6b
+F4,2026-12-05T10:57:00Z,프롬프트,개선 전 eval에 프롬프트 원인 실패가 없어 F3의 eval 감소를 확인할 수 없음,dev_q004;dev_q005;dev_q007;dev_q008,f57ff92cfaf8c86269d89564f5b0ae114e437c6b
