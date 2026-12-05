@@ -4,7 +4,7 @@
   "inputs": [
     "configs/agent.yaml",
     "data/eval/questions_dry_run.jsonl",
-    "prompts/agent_v1.txt",
+    "prompts/agent_v2.txt",
     "data/kb/chunks.jsonl",
     "data/kb/policy_table.csv",
     "data/kb/table_schema.json",

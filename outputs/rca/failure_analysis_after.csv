@@ -1,0 +1,5 @@
+question_id,split,root_cause,evidence_step,explanation,analyst
+eval_q001,eval,검색,3,"2022년 상환기준소득이 있는 청크가 검색되지 않았고, 다른 연도 값(2,679)을 답함",jhnn120
+eval_q011,eval,계산,9,"pct_change에 값 순서를 거꾸로 넣은 뒤 답에서 부호만 바꿔 -2.02로 답함",jhnn120
+eval_q014,eval,검색,3,"제도 시작 연도가 있는 D01이 검색되지 않아 2012년으로 잘못 정함. 개선 전에는 다시 검색해 맞혔던 회귀 문항",jhnn120
+eval_q016,eval,추론,12,"pct_change 결과는 66.75로 맞았는데 답에서 부호를 바꿔 -66.75로 답함",jhnn120
