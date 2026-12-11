@@ -104,7 +104,3 @@ python -m rca.compare --before outputs/eval_before --after outputs/eval_after --
 - 개선 전 eval을 처음 평가할 때만 `--record-run`을 붙였다.
 - 저장된 결과 폴더: `dev_before`, `dev_baseline`, `dev_after`, `eval_before`, `eval_baseline`, `eval_after`
 
-## 한계와 AI 사용
-- 코드, 설정, 문서 초안 작성에 AI(Claude)를 사용했고, 명령은 직접 실행해 결과를 확인했다.
-- dev 정답은 AI가 만든 초안을 문항별로 검토하지 않고 사용했다.
-- 그 밖의 한계와 AI 제안을 거절·수정한 사례는 [보고서](docs/REPORT.md)에 있다.
